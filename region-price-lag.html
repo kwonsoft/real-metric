@@ -1,0 +1,504 @@
+<title>지역별 집값 시차노트</title>
+<style>
+  :root {
+    --paper: #f7f5f0;
+    --paper-raised: #fffefb;
+    --ink: #1e2430;
+    --ink-soft: #565f74;
+    --ink-faint: #8b8f7f;
+    --line: #dad5c8;
+    --line-strong: #c3bda9;
+    --accent: #1f3a5f;
+    --accent-soft: #e8edf3;
+    --accent-line: #b9c8db;
+    --seal: #a8342a;
+    --seal-soft: #f5e6e3;
+    --seal-line: #ddb3ac;
+    --font-display: "Noto Serif KR", "Apple SD Gothic Neo", AppleMyungjo, Batang, "바탕", serif;
+    --font-body: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, sans-serif;
+
+    /* dataviz tokens — validated categorical palette (light) */
+    --chart-surface: #fcfcfb;
+    --series-1: #2a78d6; /* 강남잠실 */
+    --series-2: #eb6834; /* 마용성 */
+    --series-3: #1baf7a; /* 판교 */
+    --series-4: #eda100; /* 분당 */
+    --series-5: #e87ba4; /* 광교 */
+    --series-6: #008300; /* 반포 */
+    --series-7: #4a3aa7; /* 잠실5단지 */
+    --grid: #e1e0d9;
+    --axis: #c3c2b7;
+    --tick: #898781;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #15171d;
+      --paper-raised: #1b1e26;
+      --ink: #e7e5dd;
+      --ink-soft: #a7ac9e;
+      --ink-faint: #6f7566;
+      --line: #33353c;
+      --line-strong: #45484f;
+      --accent: #8fabd4;
+      --accent-soft: #202a3c;
+      --accent-line: #37455e;
+      --seal: #dd8b7f;
+      --seal-soft: #362320;
+      --seal-line: #5a3733;
+
+      --chart-surface: #1a1a19;
+      --series-1: #3987e5;
+      --series-2: #d95926;
+      --series-3: #199e70;
+      --series-4: #c98500;
+      --series-5: #d55181;
+      --series-6: #008300;
+      --series-7: #9085e9;
+      --grid: #2c2c2a;
+      --axis: #383835;
+      --tick: #898781;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #15171d;
+    --paper-raised: #1b1e26;
+    --ink: #e7e5dd;
+    --ink-soft: #a7ac9e;
+    --ink-faint: #6f7566;
+    --line: #33353c;
+    --line-strong: #45484f;
+    --accent: #8fabd4;
+    --accent-soft: #202a3c;
+    --accent-line: #37455e;
+    --seal: #dd8b7f;
+    --seal-soft: #362320;
+    --seal-line: #5a3733;
+
+    --chart-surface: #1a1a19;
+    --series-1: #3987e5;
+    --series-2: #d95926;
+    --series-3: #199e70;
+    --series-4: #c98500;
+    --series-5: #d55181;
+    --series-6: #008300;
+    --series-7: #9085e9;
+    --grid: #2c2c2a;
+    --axis: #383835;
+    --tick: #898781;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .doc { max-width: 980px; margin: 0 auto; padding: 0 24px 96px; }
+
+  .cover { padding: 56px 0 32px; border-bottom: 2px solid var(--ink); margin-bottom: 40px; }
+  .cover-eyebrow {
+    font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--seal); font-weight: 700; margin: 0 0 14px;
+  }
+  .cover h1 {
+    font-family: var(--font-display); font-size: clamp(1.9rem, 4.2vw, 2.8rem);
+    font-weight: 700; margin: 0 0 14px; text-wrap: balance; letter-spacing: -0.01em;
+  }
+  .cover-sub { font-size: 1.02rem; color: var(--ink-soft); max-width: 68ch; margin: 0 0 22px; }
+  .cover-meta {
+    display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 0.85rem;
+    color: var(--ink-faint); font-variant-numeric: tabular-nums;
+  }
+  .cover-meta strong { color: var(--ink-soft); font-weight: 600; }
+
+  main.content { display: flex; flex-direction: column; gap: 48px; }
+  section { scroll-margin-top: 20px; }
+
+  h2 { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; margin: 0 0 14px; text-wrap: balance; }
+  h3 { font-family: var(--font-display); font-size: 1.02rem; font-weight: 700; margin: 22px 0 10px; }
+  p { margin: 0 0 14px; max-width: 74ch; }
+  p:last-child { margin-bottom: 0; }
+  ul { margin: 0 0 14px; padding-left: 1.3em; max-width: 74ch; }
+  li { margin-bottom: 6px; }
+  li::marker { color: var(--ink-faint); }
+  strong { font-weight: 700; color: var(--ink); }
+
+  .note, .flag {
+    border-radius: 3px; padding: 14px 18px; margin: 16px 0; font-size: 0.93rem; max-width: 74ch;
+  }
+  .note { background: var(--accent-soft); border: 1px solid var(--accent-line); }
+  .flag { background: var(--seal-soft); border: 1px solid var(--seal-line); }
+  .note-label, .flag-label {
+    display: block; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    font-weight: 700; margin-bottom: 6px;
+  }
+  .note-label { color: var(--accent); }
+  .flag-label { color: var(--seal); }
+
+  /* ---- chart ---- */
+  .chart-card {
+    background: var(--chart-surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 20px 20px 12px;
+  }
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 16px 22px;
+    margin-bottom: 8px; font-size: 0.86rem;
+  }
+  .legend-item { display: flex; align-items: center; gap: 7px; color: var(--ink-soft); }
+  .legend-swatch { width: 14px; height: 3px; border-radius: 2px; flex-shrink: 0; }
+
+  .chart-wrap { position: relative; }
+  svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
+  .gridline { stroke: var(--grid); stroke-width: 1; }
+  .axis-line { stroke: var(--axis); stroke-width: 1; }
+  .tick-label { fill: var(--tick); font-size: 11px; font-family: var(--font-body); }
+  .series-line { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .series-dot { r: 3; stroke: var(--chart-surface); stroke-width: 2; }
+  .end-label { font-size: 11.5px; font-weight: 700; font-family: var(--font-body); }
+  .end-value { font-size: 10px; fill: var(--ink-faint); font-family: var(--font-body); font-variant-numeric: tabular-nums; }
+
+  .crosshair-line { stroke: var(--ink-faint); stroke-width: 1; stroke-dasharray: 3 3; opacity: 0; pointer-events: none; }
+  .hover-dot { opacity: 0; pointer-events: none; }
+  .hover-target { fill: transparent; cursor: crosshair; }
+
+  .tooltip {
+    position: absolute; pointer-events: none; opacity: 0; transition: opacity .1s;
+    background: var(--paper-raised); border: 1px solid var(--line-strong); border-radius: 4px;
+    padding: 8px 10px; font-size: 0.78rem; box-shadow: 0 4px 14px rgba(0,0,0,.12);
+    min-width: 148px; z-index: 5;
+  }
+  .tooltip .tt-year { font-weight: 700; margin-bottom: 5px; color: var(--ink); font-family: var(--font-display); }
+  .tooltip .tt-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 1px 0; }
+  .tooltip .tt-row .tt-name { display: flex; align-items: center; gap: 5px; color: var(--ink-soft); }
+  .tooltip .tt-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .tooltip .tt-val { font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 600; }
+
+  .table-wrap { overflow-x: auto; margin: 18px 0 4px; border: 1px solid var(--line); border-radius: 4px; }
+  table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 0.86rem; background: var(--paper-raised); }
+  th, td { padding: 8px 12px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  thead th {
+    font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase;
+    color: var(--ink-faint); font-weight: 700; border-bottom: 1px solid var(--line-strong);
+  }
+  td { font-variant-numeric: tabular-nums; }
+  tbody tr:last-child td { border-bottom: none; }
+  .table-caption { font-size: 0.78rem; color: var(--ink-faint); padding: 8px 12px 0; }
+
+  .sources { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  .sources li { font-size: 0.86rem; }
+  .sources .src-tag { color: var(--ink-faint); font-size: 0.78rem; margin-right: 6px; }
+
+  footer.doc-foot { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 0.8rem; color: var(--ink-faint); }
+</style>
+
+<div class="doc">
+  <header class="cover">
+    <p class="cover-eyebrow">개인 리서치 기록 · 아파트 실거래가</p>
+    <h1>지역별 집값 시차노트</h1>
+    <p class="cover-sub">
+      강남잠실·마용성·판교·분당·광교·반포·잠실(재건축) — 7개 단지의 국토부 실거래가를 2020~2026년까지 직접 조회해
+      평당가로 환산하고, 오르고 내리는 시점이 지역마다 어떻게 어긋나는지(시차) 정리한 기록.
+    </p>
+    <div class="cover-meta">
+      <span><strong>기준</strong> 단지별 최다거래 평형 기준 평당가(만원) 환산</span>
+      <span><strong>범위</strong> 2020~2026년, 개별 거래 1,411건</span>
+      <span><strong>최종 정리</strong> 2026-08-17</span>
+    </div>
+  </header>
+
+  <main class="content">
+
+    <section id="chart">
+      <h2>권역별 평당가 추이 (만원/평)</h2>
+      <p>
+        대표단지: 강남잠실=잠실엘스, 마용성=마포래미안푸르지오1단지, 판교=판교푸르지오그랑블,
+        분당=파크뷰(정자동), 광교=자연앤힐스테이트(이의동), 반포=반포자이, 잠실5단지=주공아파트5단지(재건축 대상).
+        판교푸르지오그랑블은 전용 84㎡가 없는 단지라 실제 거래가 가장 많은 <strong>전용 103.9649㎡</strong>를 기준으로 삼았고,
+        나머지 단지는 전용 84㎡ 안팎(또는 82.61㎡, 잠실5단지)으로 통일했다. 각 연도 실거래 건을 평당가로 환산해 평균낸 값이다.
+      </p>
+
+      <div class="chart-card">
+        <div class="legend" id="legend"></div>
+        <div class="chart-wrap" id="chartWrap">
+          <svg class="chart" id="chartSvg" viewBox="0 0 860 420" preserveAspectRatio="xMidYMid meet"></svg>
+          <div class="tooltip" id="tooltip"></div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="dataTable"></table>
+        <p class="table-caption">단위: 만원/평. 차트가 읽기 어려운 환경을 위한 원자료 표.</p>
+      </div>
+    </section>
+
+    <section id="reading">
+      <h2>어떻게 읽나 — 시차 포인트</h2>
+      <ul>
+        <li><strong>2021년 정점이 갈린다.</strong> 강남잠실·마용성은 2021년에 먼저 고점을 찍고 2022년 하락한 반면, <strong>판교·분당은 2022년까지도 오르며</strong> 강남잠실보다 늦게 꺾였다(단, 판교 2022년은 거래 1건뿐이라 노이즈 감안).</li>
+        <li><strong>광교는 아예 다른 리듬이다.</strong> 2021년 소폭 상승 후 2022년 즉시 꺾이고(-11%), 2023년까지 낮게 머물다 2024년부터 재상승 — 진폭 자체가 다른 단지보다 작다.</li>
+        <li><strong>2025~2026년은 전 단지 동반 급등, 그중에서도 재건축 단지가 제일 가파르다.</strong> 2024→2026 상승폭은 <strong>잠실5단지(재건축) +41%</strong>, 반포자이 +35%, 강남잠실(잠실엘스) +34% 순으로, 신축·준신축(마용성 +35%, 분당 +31%, 광교 +29%, 판교 +43%)과 큰 격차 없이 전방위로 오히려 재건축 단지 쪽이 더 튀는 모습이다.</li>
+        <li><strong>반포자이·잠실5단지는 2022년에 유독 다르게 움직였다.</strong> 다른 단지가 대부분 조정을 겪은 2022년에 반포자이는 오히려 평당가가 뛰었고(단, 거래 9건뿐), 잠실5단지는 소폭 하락(-8%)에 그쳤다 — 재건축 단지 특유의 얕은 거래량이 지수를 왜곡했을 가능성이 있어 해석에 주의가 필요하다.</li>
+      </ul>
+    </section>
+
+    <section id="method">
+      <h2>방법론 · 한계</h2>
+      <div class="note">
+        <span class="note-label">계산 방식</span>
+        국토부 실거래가 공개시스템에서 각 단지·연도별 매매 건을 <strong>개별 거래 단위로</strong> 직접 조회해
+        <strong>거래금액(만원) ÷ (전용면적㎡ ÷ 3.3058)</strong>로 건별 평당가를 계산한 뒤 연도별 단순평균했다.
+        판교푸르지오그랑블은 84㎡가 없어 최다거래 평형(103.9649㎡)으로, 자연앤힐스테이트는 라인별로 84.28~84.74㎡ 12종이 갈려 있어
+        84㎡대 전체를 하나로 묶어 평균했다. 이렇게 만든 <strong>개별 거래 원자료 1,411건</strong>은 CSV로 별도 제공한다
+        (columns: complex/region/year/month/size_sqm/price_manwon/price_per_pyeong_manwon).
+      </div>
+      <div class="flag">
+        <span class="flag-label">한계</span>
+        <ul style="margin:8px 0 0;">
+          <li>지역당 <strong>단지 1곳</strong>만 표본으로 삼았다 — 그 지역 전체 시세가 아니라 해당 단지의 흐름이다.</li>
+          <li>연도별 거래 건수가 적은 해(특히 판교 2022년은 1건, 반포자이 2022년은 9건)는 노이즈가 매우 크다 — 아래 표/CSV의 건수(n)를 함께 확인할 것.</li>
+          <li>해제신고(취소)된 거래는 제외했으나, 직거래·특수관계 거래는 완전히 걸러내지 못했을 수 있다.</li>
+          <li>실거래가는 계약일 기준이며, 이 문서는 계약일이 속한 월을 기준으로 연도를 매겼다(등기일 기준 아님).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="sources">
+      <h2>자료 출처</h2>
+      <ul class="sources">
+        <li><span class="src-tag">실거래</span><a href="https://rt.molit.go.kr" target="_blank" rel="noopener" style="color:var(--accent)">국토교통부 실거래가 공개시스템 — 7개 단지 직접 조회 (2020–2026)</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="doc-foot">
+    이 문서는 개인 리서치 목적의 요약이며 법적 효력이 없다. 투자 판단에 대한 조언이 아니며, 정확한 시세는
+    국토교통부 실거래가 공개시스템 원자료를 직접 확인해야 한다.
+  </footer>
+</div>
+
+<script>
+(function () {
+  var years = [2020, 2021, 2022, 2023, 2024, 2025, 2026];
+  var series = [
+    { key: 's1', name: '강남잠실', sub: '잠실엘스', color: 'var(--series-1)', varName: '--series-1', values: [7962, 9540, 8406, 8564, 9573, 11724, 12873], counts: [76, 18, 25, 53, 67, 98, 53] },
+    { key: 's2', name: '마용성', sub: '마포래미안푸르지오1단지', color: 'var(--series-2)', varName: '--series-2', values: [6050, 7185, 7203, 6549, 7025, 8637, 9453], counts: [7, 5, 3, 3, 9, 5, 2] },
+    { key: 's3', name: '판교', sub: '판교푸르지오그랑블', color: 'var(--series-3)', varName: '--series-3', values: [6630, 7094, 8681, 7676, 8106, 9478, 11574], counts: [2, 5, 1, 7, 12, 11, 1] },
+    { key: 's4', name: '분당', sub: '파크뷰(정자동)', color: 'var(--series-4)', varName: '--series-4', values: [5700, 6664, 7162, 6981, 7312, 8804, 9549], counts: [12, 6, 7, 7, 28, 20, 8] },
+    { key: 's5', name: '광교', sub: '자연앤힐스테이트', color: 'var(--series-5)', varName: '--series-5', values: [5109, 5873, 5253, 5098, 5589, 6244, 7218], counts: [101, 57, 26, 67, 100, 122, 34] },
+    { key: 's6', name: '반포', sub: '반포자이', color: 'var(--series-6)', varName: '--series-6', values: [10505, 11812, 14218, 12385, 13832, 16556, 18742], counts: [53, 27, 9, 33, 49, 49, 12] },
+    { key: 's7', name: '잠실5단지', sub: '주공아파트5단지(재건축)', color: 'var(--series-7)', varName: '--series-7', values: [9102, 10820, 9935, 10363, 12362, 15881, 17401], counts: [10, 17, 6, 22, 27, 30, 9] }
+  ];
+
+  var root = getComputedStyle(document.documentElement);
+  function resolveVar(name) {
+    var probe = document.createElement('span');
+    probe.style.color = 'var(' + name + ')';
+    document.body.appendChild(probe);
+    var c = getComputedStyle(probe).color;
+    document.body.removeChild(probe);
+    return c;
+  }
+
+  var W = 860, H = 420;
+  var M = { top: 18, right: 20, bottom: 34, left: 54 };
+  var plotW = W - M.left - M.right;
+  var plotH = H - M.top - M.bottom;
+
+  var allVals = series.reduce(function (acc, s) { return acc.concat(s.values); }, []);
+  var yMin = 4000, yMax = 20000;
+  var yTicks = [4000, 6000, 8000, 10000, 12000, 14000, 16000, 18000, 20000];
+
+  function xPos(i) { return M.left + (i / (years.length - 1)) * plotW; }
+  function yPos(v) { return M.top + plotH - ((v - yMin) / (yMax - yMin)) * plotH; }
+
+  var svg = document.getElementById('chartSvg');
+  var ns = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs) {
+    var e = document.createElementNS(ns, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+
+  // gridlines + y ticks
+  yTicks.forEach(function (t) {
+    var y = yPos(t);
+    svg.appendChild(el('line', { class: 'gridline', x1: M.left, x2: W - M.right, y1: y, y2: y }));
+    var lbl = el('text', { class: 'tick-label', x: M.left - 8, y: y + 4, 'text-anchor': 'end' });
+    lbl.textContent = t.toLocaleString();
+    svg.appendChild(lbl);
+  });
+  // axis line
+  svg.appendChild(el('line', { class: 'axis-line', x1: M.left, x2: W - M.right, y1: M.top + plotH, y2: M.top + plotH }));
+  // x ticks
+  years.forEach(function (yr, i) {
+    var x = xPos(i);
+    var lbl = el('text', { class: 'tick-label', x: x, y: M.top + plotH + 20, 'text-anchor': 'middle' });
+    lbl.textContent = yr;
+    svg.appendChild(lbl);
+  });
+
+  // legend
+  var legendEl = document.getElementById('legend');
+  series.forEach(function (s) {
+    var item = document.createElement('div');
+    item.className = 'legend-item';
+    var sw = document.createElement('span');
+    sw.className = 'legend-swatch';
+    sw.style.background = s.color;
+    item.appendChild(sw);
+    var txt = document.createElement('span');
+    txt.textContent = s.name + ' · ' + s.sub;
+    item.appendChild(txt);
+    legendEl.appendChild(item);
+  });
+
+  // lines + dots
+  series.forEach(function (s) {
+    var pts = s.values.map(function (v, i) { return xPos(i) + ',' + yPos(v); }).join(' ');
+    svg.appendChild(el('polyline', { class: 'series-line', points: pts, stroke: s.color }));
+    s.values.forEach(function (v, i) {
+      svg.appendChild(el('circle', { class: 'series-dot', cx: xPos(i), cy: yPos(v), fill: s.color }));
+    });
+  });
+
+  // end labels — with collision-avoidance so close-together lines at 2026 don't overlap
+  var lastX = xPos(years.length - 1);
+  var labelInfo = series.map(function (s) {
+    var trueY = yPos(s.values[s.values.length - 1]);
+    return { s: s, trueY: trueY, y: trueY };
+  });
+  labelInfo.sort(function (a, b) { return a.trueY - b.trueY; });
+  var MIN_GAP = 25;
+  for (var pass = 0; pass < labelInfo.length; pass++) {
+    for (var i = 1; i < labelInfo.length; i++) {
+      if (labelInfo[i].y - labelInfo[i - 1].y < MIN_GAP) {
+        var mid = (labelInfo[i].y + labelInfo[i - 1].y) / 2;
+        labelInfo[i - 1].y = mid - MIN_GAP / 2;
+        labelInfo[i].y = mid + MIN_GAP / 2;
+      }
+    }
+  }
+  var topBound = M.top + 6, bottomBound = M.top + plotH + 2;
+  if (labelInfo[0].y < topBound) {
+    var shift = topBound - labelInfo[0].y;
+    labelInfo.forEach(function (li) { li.y += shift; });
+  }
+  if (labelInfo[labelInfo.length - 1].y > bottomBound) {
+    var shiftDown = labelInfo[labelInfo.length - 1].y - bottomBound;
+    labelInfo.forEach(function (li) { li.y -= shiftDown; });
+  }
+
+  labelInfo.forEach(function (li) {
+    var s = li.s, labelY = li.y, trueY = li.trueY;
+    if (Math.abs(labelY - trueY) > 3) {
+      svg.appendChild(el('line', {
+        class: 'leader-line', x1: lastX + 2, y1: trueY, x2: lastX + 6, y2: labelY,
+        stroke: s.color, 'stroke-width': 1, opacity: 0.45
+      }));
+    }
+    var labelEl = el('text', { class: 'end-label', x: lastX + 8, y: labelY - 5, fill: s.color });
+    labelEl.textContent = s.name;
+    svg.appendChild(labelEl);
+    var valEl = el('text', { class: 'end-value', x: lastX + 8, y: labelY + 9 });
+    valEl.textContent = s.values[s.values.length - 1].toLocaleString() + '만';
+    svg.appendChild(valEl);
+  });
+
+  // crosshair + hover dots
+  var crosshair = el('line', { class: 'crosshair-line', x1: 0, x2: 0, y1: M.top, y2: M.top + plotH });
+  svg.appendChild(crosshair);
+  var hoverDots = series.map(function (s) {
+    var d = el('circle', { class: 'hover-dot', r: 5, fill: s.color });
+    svg.appendChild(d);
+    return d;
+  });
+
+  var hoverTarget = el('rect', { class: 'hover-target', x: M.left, y: M.top, width: plotW, height: plotH });
+  svg.appendChild(hoverTarget);
+
+  var tooltip = document.getElementById('tooltip');
+  var chartWrap = document.getElementById('chartWrap');
+
+  function showAt(i, clientX, clientY) {
+    var x = xPos(i);
+    crosshair.setAttribute('x1', x);
+    crosshair.setAttribute('x2', x);
+    crosshair.setAttribute('opacity', 1);
+    hoverDots.forEach(function (d, si) {
+      d.setAttribute('cx', x);
+      d.setAttribute('cy', yPos(series[si].values[i]));
+      d.setAttribute('opacity', 1);
+    });
+    var rows = series.map(function (s) {
+      return '<div class="tt-row"><span class="tt-name"><span class="tt-dot" style="background:' + s.color + '"></span>' + s.name + '</span><span class="tt-val">' + s.values[i].toLocaleString() + '</span></div>';
+    }).join('');
+    tooltip.innerHTML = '<div class="tt-year">' + years[i] + '년</div>' + rows;
+    tooltip.style.opacity = 1;
+    var wrapRect = chartWrap.getBoundingClientRect();
+    var svgRect = svg.getBoundingClientRect();
+    var scale = svgRect.width / W;
+    var px = (x * scale) + (svgRect.left - wrapRect.left);
+    var ttW = tooltip.offsetWidth || 150;
+    var left = px + 14;
+    if (left + ttW > wrapRect.width) left = px - ttW - 14;
+    tooltip.style.left = left + 'px';
+    tooltip.style.top = '4px';
+  }
+  function hideAll() {
+    crosshair.setAttribute('opacity', 0);
+    hoverDots.forEach(function (d) { d.setAttribute('opacity', 0); });
+    tooltip.style.opacity = 0;
+  }
+
+  function handleMove(clientX, clientY) {
+    var rect = svg.getBoundingClientRect();
+    var scale = W / rect.width;
+    var localX = (clientX - rect.left) * scale;
+    var i = Math.round(((localX - M.left) / plotW) * (years.length - 1));
+    if (i < 0) i = 0;
+    if (i > years.length - 1) i = years.length - 1;
+    showAt(i, clientX, clientY);
+  }
+
+  hoverTarget.addEventListener('mousemove', function (ev) { handleMove(ev.clientX, ev.clientY); });
+  hoverTarget.addEventListener('mouseleave', hideAll);
+  hoverTarget.addEventListener('touchstart', function (ev) {
+    var t = ev.touches[0];
+    handleMove(t.clientX, t.clientY);
+  }, { passive: true });
+  hoverTarget.addEventListener('touchmove', function (ev) {
+    var t = ev.touches[0];
+    handleMove(t.clientX, t.clientY);
+    ev.preventDefault();
+  }, { passive: false });
+  hoverTarget.addEventListener('touchend', hideAll);
+
+  // data table (relief for sub-3:1 contrast slots)
+  var table = document.getElementById('dataTable');
+  var thead = document.createElement('thead');
+  var headRow = document.createElement('tr');
+  headRow.innerHTML = '<th>연도</th>' + series.map(function (s) { return '<th>' + s.name + '</th>'; }).join('');
+  thead.appendChild(headRow);
+  table.appendChild(thead);
+  var tbody = document.createElement('tbody');
+  years.forEach(function (yr, i) {
+    var tr = document.createElement('tr');
+    var cells = '<td>' + yr + '</td>' + series.map(function (s) {
+      return '<td>' + s.values[i].toLocaleString() + '<span style="color:var(--ink-faint);font-size:0.78em;"> (n=' + s.counts[i] + ')</span></td>';
+    }).join('');
+    tr.innerHTML = cells;
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+})();
+</script>

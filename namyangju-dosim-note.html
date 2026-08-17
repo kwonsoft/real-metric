@@ -1,0 +1,452 @@
+<title>남양주도심 조사노트</title>
+<style>
+  :root {
+    --paper: #f7f5f0;
+    --paper-raised: #fffefb;
+    --ink: #1e2430;
+    --ink-soft: #565f74;
+    --ink-faint: #8b8f7f;
+    --line: #dad5c8;
+    --line-strong: #c3bda9;
+    --accent: #1f3a5f;
+    --accent-soft: #e8edf3;
+    --accent-line: #b9c8db;
+    --seal: #a8342a;
+    --seal-soft: #f5e6e3;
+    --seal-line: #ddb3ac;
+    --font-display: "Noto Serif KR", "Apple SD Gothic Neo", AppleMyungjo, Batang, "바탕", serif;
+    --font-body: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #15171d;
+      --paper-raised: #1b1e26;
+      --ink: #e7e5dd;
+      --ink-soft: #a7ac9e;
+      --ink-faint: #6f7566;
+      --line: #33353c;
+      --line-strong: #45484f;
+      --accent: #8fabd4;
+      --accent-soft: #202a3c;
+      --accent-line: #37455e;
+      --seal: #dd8b7f;
+      --seal-soft: #362320;
+      --seal-line: #5a3733;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #15171d;
+    --paper-raised: #1b1e26;
+    --ink: #e7e5dd;
+    --ink-soft: #a7ac9e;
+    --ink-faint: #6f7566;
+    --line: #33353c;
+    --line-strong: #45484f;
+    --accent: #8fabd4;
+    --accent-soft: #202a3c;
+    --accent-line: #37455e;
+    --seal: #dd8b7f;
+    --seal-soft: #362320;
+    --seal-line: #5a3733;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .doc { max-width: 1180px; margin: 0 auto; padding: 0 24px 96px; }
+
+  .cover { padding: 56px 0 32px; border-bottom: 2px solid var(--ink); margin-bottom: 40px; }
+  .cover-eyebrow {
+    font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--seal); font-weight: 700; margin: 0 0 14px;
+  }
+  .cover h1 {
+    font-family: var(--font-display); font-size: clamp(2rem, 4.2vw, 3.05rem);
+    font-weight: 700; margin: 0 0 14px; text-wrap: balance; letter-spacing: -0.01em;
+  }
+  .cover-sub { font-size: 1.05rem; color: var(--ink-soft); max-width: 62ch; margin: 0 0 22px; }
+  .cover-meta {
+    display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 0.85rem;
+    color: var(--ink-faint); font-variant-numeric: tabular-nums;
+  }
+  .cover-meta strong { color: var(--ink-soft); font-weight: 600; }
+
+  .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; align-items: start; }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+
+  .toc {
+    position: sticky; top: 24px; display: flex; flex-direction: column;
+    gap: 2px; font-size: 0.86rem; padding-bottom: 24px;
+  }
+  @media (max-width: 860px) { .toc { position: static; } }
+  .toc-label {
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink-faint); margin: 0 0 10px; font-weight: 700;
+  }
+  .toc a {
+    color: var(--ink-soft); text-decoration: none; padding: 6px 0 6px 12px;
+    border-left: 2px solid var(--line); transition: border-color .15s, color .15s;
+  }
+  .toc a:hover, .toc a:focus-visible { color: var(--accent); border-left-color: var(--accent); }
+
+  main.content { min-width: 0; display: flex; flex-direction: column; gap: 56px; }
+  section { scroll-margin-top: 20px; }
+
+  .section-head {
+    display: flex; align-items: baseline; gap: 14px; margin-bottom: 18px;
+    border-bottom: 1px solid var(--line); padding-bottom: 12px;
+  }
+  .section-num { font-family: var(--font-display); font-size: 1.05rem; color: var(--accent); font-variant-numeric: tabular-nums; flex-shrink: 0; }
+  h2 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; margin: 0; text-wrap: balance; }
+  h3 { font-family: var(--font-display); font-size: 1.12rem; font-weight: 700; margin: 26px 0 10px; }
+
+  p { margin: 0 0 14px; max-width: 72ch; }
+  p:last-child { margin-bottom: 0; }
+  ul, ol { margin: 0 0 14px; padding-left: 1.3em; max-width: 70ch; }
+  li { margin-bottom: 6px; }
+  li::marker { color: var(--ink-faint); }
+  strong { font-weight: 700; color: var(--ink); }
+  a.inline-link { color: var(--accent); }
+
+  .note, .flag {
+    border-radius: 3px; padding: 14px 18px; margin: 16px 0; font-size: 0.94rem; max-width: 70ch;
+  }
+  .note { background: var(--accent-soft); border: 1px solid var(--accent-line); }
+  .flag { background: var(--seal-soft); border: 1px solid var(--seal-line); }
+  .note-label, .flag-label {
+    display: block; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    font-weight: 700; margin-bottom: 6px;
+  }
+  .note-label { color: var(--accent); }
+  .flag-label { color: var(--seal); }
+
+  .table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--line); border-radius: 4px; }
+  table { border-collapse: collapse; width: 100%; min-width: 460px; font-size: 0.88rem; background: var(--paper-raised); }
+  caption { text-align: left; font-size: 0.8rem; color: var(--ink-faint); padding: 10px 14px 0; }
+  th, td { padding: 9px 14px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  thead th {
+    font-size: 0.74rem; letter-spacing: 0.05em; text-transform: uppercase;
+    color: var(--ink-faint); font-weight: 700; border-bottom: 1px solid var(--line-strong);
+  }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr.hl td { background: var(--seal-soft); font-weight: 600; }
+  tbody tr.hl-accent td { background: var(--accent-soft); font-weight: 600; }
+
+  .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 20px 0; max-width: 76ch; }
+  .stat-card { border: 1px solid var(--line); border-radius: 4px; padding: 14px 16px; background: var(--paper-raised); }
+  .stat-card .stat-label { font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 6px; }
+  .stat-card .stat-value { font-family: var(--font-display); font-size: 1.5rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .stat-card.seal .stat-value { color: var(--seal); }
+
+  .timeline { display: flex; flex-direction: column; gap: 0; margin: 18px 0; max-width: 70ch; }
+  .tl-item { display: grid; grid-template-columns: 108px 1fr; gap: 18px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .tl-item:last-child { border-bottom: none; }
+  .tl-date { font-family: var(--font-display); font-size: 0.92rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .tl-body p { margin: 0; font-size: 0.94rem; }
+  .tl-body .tl-title { font-weight: 700; color: var(--ink); display: block; margin-bottom: 3px; }
+
+  .sources { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  .sources li { font-size: 0.86rem; padding-left: 0; }
+  .sources a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-line); }
+  .sources a:hover { border-bottom-color: var(--accent); }
+  .sources .src-tag { color: var(--ink-faint); font-size: 0.78rem; margin-right: 6px; }
+
+  footer.doc-foot { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 0.8rem; color: var(--ink-faint); }
+</style>
+
+<div class="doc">
+  <header class="cover">
+    <p class="cover-eyebrow">개인 리서치 기록 · 부동산 / 공공주택지구</p>
+    <h1>남양주도심 조사노트</h1>
+    <p class="cover-sub">
+      2026.08.13 발표된 남양주 도심지구(와부읍 도곡리)의 실거래 데이터를 국토부 실거래가 공개시스템에서
+      직접 조회해 지분 쪼개기 여부, 거래량, 평당단가를 분석한 기록. <a class="inline-link" href="#" onclick="return false;">구리토평2 조사노트</a>와 짝을 이루는 문서.
+    </p>
+    <div class="cover-meta">
+      <span><strong>대상지</strong> 경기 남양주시 와부읍 도곡리</span>
+      <span><strong>조사 범위</strong> 2020년 ~ 2026년(8월) 실거래</span>
+      <span><strong>최종 정리</strong> 2026-08-17</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="toc">
+      <p class="toc-label">목차</p>
+      <a href="#s1">1. 사업 개요</a>
+      <a href="#s2">2. 사전 개발 조짐</a>
+      <a href="#s3">3. 지분거래 비율 조사</a>
+      <a href="#s4">4. 거래량 · 평당단가 추이</a>
+      <a href="#s5">5. 지분 프리미엄 — 결정적 증거</a>
+      <a href="#s6">6. 구리토평2와 비교</a>
+      <a href="#s7">7. 종합 판단 · 다음 확인 사항</a>
+      <a href="#s8">8. 자료 출처</a>
+    </nav>
+
+    <main class="content">
+
+      <section id="s1">
+        <div class="section-head">
+          <span class="section-num">01</span>
+          <h2>사업 개요</h2>
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <span class="tl-date">2026.08.13</span>
+            <div class="tl-body">
+              <span class="tl-title">신규 공공택지 후보지 발표</span>
+              <p>국토부 '전월세·매매시장 안정을 위한 주택 신속 공급 방안'. 서울 강서 염창동, 남양주 도심, 경기 광주역세권 3곳 2만7,000가구.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-date">위치·규모</span>
+            <div class="tl-body">
+              <span class="tl-title">와부읍 도곡리 일원 228만㎡(69만 평)</span>
+              <p>경의중앙선 도심역 인접. 고려대학교 덕소농장 부지가 포함된 그린벨트를 해제해 조성. 2만1,700호(가장 큰 규모).</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-date">2027 하반기</span>
+            <div class="tl-body">
+              <span class="tl-title">지구 지정 예정</span>
+              <p>이후 2029년 하반기 보상, 2030년 상반기 착공 로드맵.</p>
+            </div>
+          </div>
+        </div>
+        <div class="note">
+          <span class="note-label">시점상 특징</span>
+          이 문서 작성일(2026-08-17) 기준으로 <strong>후보지 발표 나흘 후</strong>다. 구리토평2가 후보지 발표부터
+          지구지정까지 2년 걸렸던 것과 비교하면, 이 조사는 훨씬 이른 단계에서 이뤄진 것 — 아래 데이터는 아직
+          "발표 이후"가 아니라 "발표 직전까지"의 시장 반응에 가깝다.
+        </div>
+      </section>
+
+      <section id="s2">
+        <div class="section-head">
+          <span class="section-num">02</span>
+          <h2>사전 개발 조짐</h2>
+        </div>
+        <p>공식 발표(2026.08.13) 이전에 이 지역이 개발될 조짐이 실제로 있었는지 언론 보도를 검색했다.</p>
+
+        <h3>있었던 것 — 인접지 개발용역 (2025.11)</h3>
+        <p>
+          남양주도시공사가 <strong>이패동 일원 100만㎡ + 와부읍 덕소리 3만㎡, 총 103만㎡</strong> 규모의
+          "도시개발사업 기본구상 및 사업화방안 수립 용역"에 착수(12개월). 당시 주광덕 시장이 신년 기자회견에서
+          공개했다. 다만 이건 도곡리 자체가 아니라 <strong>인접한 이패동·덕소리</strong>가 대상이었고,
+          왕숙2지구와 다산신도시 사이 그린벨트를 연결하려는 별개 구상이었다. 그래도 "이 일대가 그린벨트 해제
+          후보로 거론되는" 분위기는 이때부터 형성됐다고 볼 수 있다.
+        </p>
+
+        <h3>있었던 것 — 시장의 선반응</h3>
+        <p>
+          현지 부동산 중개업소 증언: "정부 발표 전부터 집을 보러 오는 사람이 늘고 매물이 줄어들었다."
+          이는 5번 항목에서 확인한 <strong>2026년 상반기 지분거래 급증(69%, 4월 90%)</strong>과 정확히
+          들어맞는다 — 시장이 공식 발표보다 최소 몇 달 앞서 움직였다.
+        </p>
+
+        <h3>있었던 것 — 정책적 배경</h3>
+        <p>
+          원래 서울 강남·용산 그린벨트 해제가 유력하게 검토되다가 정치적 부담으로 <strong>보류</strong>되고,
+          대안으로 남양주 덕소농장이 대신 선택된 정황이 있다. 정부의 신속공급 정책 기조상 "어딘가는 풀어야
+          한다"는 압박이 있었던 것으로 보인다.
+        </p>
+
+        <h3>없었던 것 — 토지주와의 사전 협의</h3>
+        <div class="flag">
+          <span class="flag-label">가장 의외인 지점</span>
+          부지 소유자인 <strong>고려대학교 측이 "정부와 협의된 바 없다"</strong>고 공식 확인했다. 실제 부지
+          소유자와의 사전 협상·조율 없이 정부가 사실상 일방적으로 발표했다는 뜻이다. 관련 커뮤니티에서도
+          "상의 없이 그냥 질렀다는 건가?"라는 반응이 나올 정도로 급작스러웠다. 구리토평2가 2007년부터
+          20년 가까이 공개적으로 논의되던 것과는 완전히 다른 결이다.
+        </div>
+
+        <div class="note">
+          <span class="note-label">종합 해석</span>
+          구리토평2형 조짐(제도적 신호 — 용역 발주, 지자체 건의, 국회 공약 등)으로 보면 이번 건은
+          <strong>약하게만 들어맞는다.</strong> 오히려 이 지역은 "1970년대부터 그린벨트로 묶여있던 서울
+          근접지"라는 지위 자체가 상시적 개발 기대감을 깔고 있었고("이 동네 언제 개발되나 했는데" — 현지
+          70대 주민 인터뷰), 여기에 인접지 용역이라는 약한 신호가 더해지자 시장이 먼저 지분을 사들이며
+          반응한 것으로 보인다 — <strong>제도적 절차보다 시장 심리가 앞서간 케이스.</strong>
+        </div>
+      </section>
+
+      <section id="s3">
+        <div class="section-head">
+          <span class="section-num">03</span>
+          <h2>지분거래 비율 조사 결과</h2>
+        </div>
+        <p>국토부 실거래가 공개시스템에서 도곡리 토지 매매 내역을 연도별로 직접 집계.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>연도</th><th class="num">전체 거래</th><th class="num">지분 거래</th><th class="num">비율</th><th>비고</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>2020</td><td class="num">109건</td><td class="num">25건</td><td class="num">23%</td><td>—</td></tr>
+              <tr><td>2021</td><td class="num">151건</td><td class="num">23건</td><td class="num">15%</td><td>6월에 구거·도로 41건 이상급증(도로정비 등 별건 추정, 지분 3건뿐)</td></tr>
+              <tr><td>2022</td><td class="num">80건</td><td class="num">27건</td><td class="num">34%</td><td>—</td></tr>
+              <tr><td>2023</td><td class="num">65건</td><td class="num">21건</td><td class="num">32%</td><td>—</td></tr>
+              <tr><td>2024</td><td class="num">62건</td><td class="num">15건</td><td class="num">24%</td><td>—</td></tr>
+              <tr><td>2025</td><td class="num">48건</td><td class="num">13건</td><td class="num">27%</td><td>—</td></tr>
+              <tr class="hl"><td>2026 (~8월)</td><td class="num">58건</td><td class="num">40건</td><td class="num">69%</td><td>2월 85%, 4월 90% — 발표(8.13) 직전까지</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="flag">
+          <span class="flag-label">가장 중요한 차이 — 만성적으로 높은 기저치</span>
+          구리토평2는 2020~2023년 지분거래 비율이 5~12%로 낮았다가 발표 임박 시점에만 튀었다. 반면
+          <strong>도곡리는 2020년부터 이미 15~34% 수준으로 상시 높다</strong> — 구리토평2 기저치의 2~3배.
+          이 지역이 원래 공유지분·가족 소유 필지가 많은 땅일 가능성을 감안해야 한다.
+        </div>
+
+        <div class="flag">
+          <span class="flag-label">그럼에도 2026년은 이례적</span>
+          만성적 기저치를 감안해도 <strong>2026년 69%(4월 90%, 2월 85%)는 과거 6년 평균(약 26%)의 2.5배</strong>다.
+          공식 발표(8.13) 이전 8개월 동안 이미 시장이 강하게 반응하고 있었다는 뜻이다.
+        </div>
+      </section>
+
+      <section id="s4">
+        <div class="section-head">
+          <span class="section-num">04</span>
+          <h2>거래량 · 평당단가 추이</h2>
+        </div>
+        <p>지목 "전(밭)" + 용도지역 "개발제한구역"만 필터링(취소·해제신고 거래 제외). 1평 = 3.3058㎡.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>연도</th><th class="num">거래건수</th><th class="num">총면적</th><th class="num">총거래금액</th><th class="num">평당단가</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>2020</td><td class="num">22건</td><td class="num">6,464평</td><td class="num">77.7억원</td><td class="num">120만원</td></tr>
+              <tr><td>2021</td><td class="num">16건</td><td class="num">4,094평</td><td class="num">57.1억원</td><td class="num">140만원</td></tr>
+              <tr><td>2022</td><td class="num">16건</td><td class="num">5,166평</td><td class="num">52.1억원</td><td class="num">101만원</td></tr>
+              <tr><td>2023</td><td class="num">11건</td><td class="num">1,418평</td><td class="num">19.2억원</td><td class="num">136만원</td></tr>
+              <tr><td>2024</td><td class="num">9건</td><td class="num">1,327평</td><td class="num">14.4억원</td><td class="num">108만원</td></tr>
+              <tr><td>2025</td><td class="num">11건</td><td class="num">1,397평</td><td class="num">26.6억원</td><td class="num">191만원</td></tr>
+              <tr class="hl-accent"><td>2026 (~8월)</td><td class="num">20건</td><td class="num">2,515평</td><td class="num">16.4억원</td><td class="num">65만원*</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.82rem;color:var(--ink-faint);">
+          * 2026년 수치는 대형 필지(1,000㎡대) 위주로 가중평균돼 낮게 보임. 아래 5번 항목 참고 — 소규모 지분만 따로 보면 전혀 다른 그림이다.
+        </p>
+        <p>
+          2025년 191만원/평까지 오른 뒤 2026년 평균이 낮아진 것은 가격 하락이 아니라
+          <strong>대형 필지 거래가 늘며 평균을 끌어내린 통계적 착시</strong>에 가깝다 — 5번 섹션 참고.
+        </p>
+      </section>
+
+      <section id="s5">
+        <div class="section-head">
+          <span class="section-num">05</span>
+          <h2>지분 프리미엄 — 가장 결정적인 증거</h2>
+        </div>
+        <p>
+          2026년 거래를 필지 크기별로 나눠보면 뚜렷한 패턴이 드러난다. <strong>같은 시기, 같은 동네인데
+          지분 크기가 작을수록 평당 단가가 급격히 높아진다.</strong>
+        </p>
+        <div class="stat-row">
+          <div class="stat-card">
+            <div class="stat-label">대형 필지 (1,000㎡+)</div>
+            <div class="stat-value">37~90만원</div>
+          </div>
+          <div class="stat-card seal">
+            <div class="stat-label">소규모 지분 (5~20㎡)</div>
+            <div class="stat-value">150~500만원</div>
+          </div>
+        </div>
+        <p>
+          예: 2026년 4월, 도곡리의 5㎡·11.58㎡·18.85㎡짜리 지분들이 나란히 평당 149~500만원에 팔린 반면,
+          같은 달 1,788㎡짜리 대형 필지는 평당 37만원에 그쳤다. 5㎡ 지분(약 1.5평) 하나를 2,500만원에 사는
+          거래도 있었는데, 이는 평당 500만원 이상 — 도곡리 대형 필지 시세의 <strong>10배가 넘는 가격</strong>이다.
+        </p>
+        <div class="flag">
+          <span class="flag-label">해석</span>
+          시세보다 훨씬 비싸게 자투리 지분을 사는 이유는 토지 자체의 가치가 아니라, 그 지분이 만들어주는
+          "소유자 지위"(향후 협의양도인택지 등 권리 확보 가능성) 때문일 가능성이 높다. 이것이 지분 쪼개기의
+          전형적인 가격 신호다.
+        </div>
+      </section>
+
+      <section id="s6">
+        <div class="section-head">
+          <span class="section-num">06</span>
+          <h2>구리토평2와 비교</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>항목</th><th>구리토평2 (토평동)</th><th>남양주도심 (도곡리)</th></tr></thead>
+            <tbody>
+              <tr><td>2020~2023 지분거래 기저치</td><td class="num">5~12%</td><td class="num">15~34%</td></tr>
+              <tr><td>발표 직전 스파이크</td><td class="num">100%(2025.11, 4건)</td><td class="num">90%(2026.4, 10건)</td></tr>
+              <tr><td>후보지 발표 → 지구지정 소요</td><td class="num">약 2년</td><td class="num">미확정(2027 하반기 예정)</td></tr>
+              <tr><td>지분 프리미엄 확인</td><td class="num">일부 정황(33㎡ 고가 사례)</td><td class="num">뚜렷함(소지분 2~10배 고가)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          구리토평2는 "평소 조용하다가 지정 임박 시점에만 튀는" 패턴이었다면, 남양주도심(도곡리)은
+          "원래도 활발한데 그 위에 더 얹힌" 패턴이다. 후자가 통계적으로 해석하기 더 조심스럽지만,
+          지분 프리미엄(5번 항목)이라는 가격 증거는 오히려 더 명확하다.
+        </p>
+      </section>
+
+      <section id="s7">
+        <div class="section-head">
+          <span class="section-num">07</span>
+          <h2>종합 판단 · 다음 확인 사항</h2>
+        </div>
+        <ul>
+          <li>도곡리는 2020년부터 지분거래 비율이 만성적으로 높은 지역 — 이 자체를 투기 신호로 단정하기는 어렵다.</li>
+          <li>다만 <strong>2026년(특히 2~4월) 비율과 소지분 가격 프리미엄이 과거 평균 대비 뚜렷하게 이례적</strong>이다.</li>
+          <li>후보지 발표(2026.08.13)가 나흘 전이라 <strong>권리산정기준일(주민공람공고일)이 아직 공개되지 않았을</strong> 가능성이 높다 — 이 기준일이 정해지면 그 이전 지분 매입이 실제로 협의양도인택지 자격에 영향을 주는지 재확인 필요.</li>
+        </ul>
+        <h3>다음에 확인할 것</h3>
+        <ul>
+          <li>남양주시청 고시/공고 게시판에서 <strong>권리산정기준일 원문</strong> 확정 여부 추적</li>
+          <li>인접 법정리(<strong>덕소리·팔당리·율석리</strong>)도 같은 패턴인지 — 이번엔 도곡리만 조사함</li>
+          <li>2026년 2·4월 반복 지분(동일 면적·동일 가격으로 2건씩 짝지어 나온 필지들)의 <strong>등기부등본 대조</strong> — 실공유자 수 확인</li>
+        </ul>
+      </section>
+
+      <section id="s8">
+        <div class="section-head">
+          <span class="section-num">08</span>
+          <h2>자료 출처</h2>
+        </div>
+        <ul class="sources">
+          <li><span class="src-tag">실거래</span><a class="inline-link" href="https://rt.molit.go.kr" target="_blank" rel="noopener">국토교통부 실거래가 공개시스템 — 도곡리 직접 조회 (2020–2026)</a></li>
+          <li><span class="src-tag">뉴스</span><a class="inline-link" href="https://biz.heraldcorp.com/article/10839865" target="_blank" rel="noopener">헤럴드경제 — '서울 30분' 남양주에 2.2만호 신도시</a></li>
+          <li><span class="src-tag">뉴스</span><a class="inline-link" href="https://www.fnnews.com/news/202608160701439053" target="_blank" rel="noopener">파이낸셜뉴스 — 남양주 와부 '미니신도시' 돋보기</a></li>
+          <li><span class="src-tag">뉴스</span><a class="inline-link" href="https://www.sedaily.com/article/20078952" target="_blank" rel="noopener">서울경제 — 염창공원·남양주도심 신규택지</a></li>
+          <li><span class="src-tag">뉴스</span><a class="inline-link" href="https://www.gungsireong.com/news/articleView.html?idxno=54268" target="_blank" rel="noopener">포커스경제 — 남양주 와부 도곡리 2만1,700호 공공택지</a></li>
+          <li><span class="src-tag">뉴스</span><a class="inline-link" href="https://www.munhwa.com/article/11609340" target="_blank" rel="noopener">문화일보 — 남양주에 2.1만호 공급, 그린벨트 해제 관련</a></li>
+          <li><span class="src-tag">조짐</span><a class="inline-link" href="https://v.daum.net/v/20251129070003823" target="_blank" rel="noopener">다음뉴스 — 남양주 이패동 그린벨트 해제 시동, 미니신도시급 개발 추진 (2025.11.29)</a></li>
+          <li><span class="src-tag">조짐</span><a class="inline-link" href="https://www.edaily.co.kr/News/Read?newsId=04851126645546992&mediaCodeNo=257" target="_blank" rel="noopener">이데일리 — 그린벨트 서울 해제 보류, 남양주 덕소농장 풀어 2.17만호</a></li>
+          <li><span class="src-tag">조짐</span><a class="inline-link" href="https://www.sedaily.com/article/20079786" target="_blank" rel="noopener">서울경제 — "벌써 매물 거둬요" 그린벨트 해제 소식에 남양주 일대 들썩</a></li>
+          <li><span class="src-tag">조짐</span><a class="inline-link" href="https://bbs.ruliweb.com/pc/board/1005/read/3790840" target="_blank" rel="noopener">SBS(루리웹 게재) — 신규 공급지 협의 없었다, 토지 보상 관건</a></li>
+          <li><span class="src-tag">조짐</span><a class="inline-link" href="https://v.daum.net/v/20260814111536940" target="_blank" rel="noopener">다음뉴스 — "집 짓겠다고 이 잡듯 골랐구나" 덕소·광주 르포</a></li>
+        </ul>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="doc-foot">
+    지분 거래 = 투기라는 단정은 아니다. 상속·가족 간 분할, 공동 매입 등 정당한 사유도 섞여 있을 수 있다.
+    권리산정기준일·협의양도인택지 자격 등 법률·재산상 판단은 남양주시청·국토교통부 공식 고시문 원문 또는
+    변호사·감정평가사 확인이 필요하다. 이 문서는 개인 리서치 목적의 요약이며 법적 효력이 없다.
+  </footer>
+</div>

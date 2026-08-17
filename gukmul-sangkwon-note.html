@@ -1,0 +1,411 @@
+<title>국물요리 상권노트</title>
+<style>
+  :root {
+    --paper: #f7f5f0;
+    --paper-raised: #fffefb;
+    --ink: #1e2430;
+    --ink-soft: #565f74;
+    --ink-faint: #8b8f7f;
+    --line: #dad5c8;
+    --line-strong: #c3bda9;
+    --accent: #1f3a5f;
+    --accent-soft: #e8edf3;
+    --accent-line: #b9c8db;
+    --seal: #a8342a;
+    --seal-soft: #f5e6e3;
+    --seal-line: #ddb3ac;
+    --font-display: "Noto Serif KR", "Apple SD Gothic Neo", AppleMyungjo, Batang, "바탕", serif;
+    --font-body: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #15171d;
+      --paper-raised: #1b1e26;
+      --ink: #e7e5dd;
+      --ink-soft: #a7ac9e;
+      --ink-faint: #6f7566;
+      --line: #33353c;
+      --line-strong: #45484f;
+      --accent: #8fabd4;
+      --accent-soft: #202a3c;
+      --accent-line: #37455e;
+      --seal: #dd8b7f;
+      --seal-soft: #362320;
+      --seal-line: #5a3733;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #15171d;
+    --paper-raised: #1b1e26;
+    --ink: #e7e5dd;
+    --ink-soft: #a7ac9e;
+    --ink-faint: #6f7566;
+    --line: #33353c;
+    --line-strong: #45484f;
+    --accent: #8fabd4;
+    --accent-soft: #202a3c;
+    --accent-line: #37455e;
+    --seal: #dd8b7f;
+    --seal-soft: #362320;
+    --seal-line: #5a3733;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .doc { max-width: 1180px; margin: 0 auto; padding: 0 24px 96px; }
+
+  .cover { padding: 56px 0 32px; border-bottom: 2px solid var(--ink); margin-bottom: 40px; }
+  .cover-eyebrow {
+    font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--seal); font-weight: 700; margin: 0 0 14px;
+  }
+  .cover h1 {
+    font-family: var(--font-display); font-size: clamp(2rem, 4.2vw, 3.05rem);
+    font-weight: 700; margin: 0 0 14px; text-wrap: balance; letter-spacing: -0.01em;
+  }
+  .cover-sub { font-size: 1.05rem; color: var(--ink-soft); max-width: 62ch; margin: 0 0 22px; }
+  .cover-meta {
+    display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 0.85rem;
+    color: var(--ink-faint); font-variant-numeric: tabular-nums;
+  }
+  .cover-meta strong { color: var(--ink-soft); font-weight: 600; }
+
+  .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; align-items: start; }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+
+  .toc {
+    position: sticky; top: 24px; display: flex; flex-direction: column;
+    gap: 2px; font-size: 0.86rem; padding-bottom: 24px;
+  }
+  @media (max-width: 860px) { .toc { position: static; } }
+  .toc-label {
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink-faint); margin: 0 0 10px; font-weight: 700;
+  }
+  .toc a {
+    color: var(--ink-soft); text-decoration: none; padding: 6px 0 6px 12px;
+    border-left: 2px solid var(--line); transition: border-color .15s, color .15s;
+  }
+  .toc a:hover, .toc a:focus-visible { color: var(--accent); border-left-color: var(--accent); }
+
+  main.content { min-width: 0; display: flex; flex-direction: column; gap: 56px; }
+  section { scroll-margin-top: 20px; }
+
+  .section-head {
+    display: flex; align-items: baseline; gap: 14px; margin-bottom: 18px;
+    border-bottom: 1px solid var(--line); padding-bottom: 12px;
+  }
+  .section-num { font-family: var(--font-display); font-size: 1.05rem; color: var(--accent); font-variant-numeric: tabular-nums; flex-shrink: 0; }
+  h2 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; margin: 0; text-wrap: balance; }
+  h3 { font-family: var(--font-display); font-size: 1.12rem; font-weight: 700; margin: 26px 0 10px; }
+
+  p { margin: 0 0 14px; max-width: 72ch; }
+  p:last-child { margin-bottom: 0; }
+  ul, ol { margin: 0 0 14px; padding-left: 1.3em; max-width: 70ch; }
+  li { margin-bottom: 6px; }
+  li::marker { color: var(--ink-faint); }
+  strong { font-weight: 700; color: var(--ink); }
+  a.inline-link { color: var(--accent); }
+
+  .note, .flag {
+    border-radius: 3px; padding: 14px 18px; margin: 16px 0; font-size: 0.94rem; max-width: 70ch;
+  }
+  .note { background: var(--accent-soft); border: 1px solid var(--accent-line); }
+  .flag { background: var(--seal-soft); border: 1px solid var(--seal-line); }
+  .note-label, .flag-label {
+    display: block; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    font-weight: 700; margin-bottom: 6px;
+  }
+  .note-label { color: var(--accent); }
+  .flag-label { color: var(--seal); }
+
+  .table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--line); border-radius: 4px; }
+  table { border-collapse: collapse; width: 100%; min-width: 460px; font-size: 0.88rem; background: var(--paper-raised); }
+  caption { text-align: left; font-size: 0.8rem; color: var(--ink-faint); padding: 10px 14px 0; }
+  th, td { padding: 9px 14px; text-align: left; border-bottom: 1px solid var(--line); }
+  thead th {
+    font-size: 0.74rem; letter-spacing: 0.05em; text-transform: uppercase;
+    color: var(--ink-faint); font-weight: 700; border-bottom: 1px solid var(--line-strong);
+  }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr.hl td { background: var(--seal-soft); font-weight: 600; }
+  tbody tr.hl-accent td { background: var(--accent-soft); font-weight: 600; }
+
+  .timeline { display: flex; flex-direction: column; gap: 0; margin: 18px 0; max-width: 70ch; }
+  .tl-item { display: grid; grid-template-columns: 108px 1fr; gap: 18px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .tl-item:last-child { border-bottom: none; }
+  .tl-date { font-family: var(--font-display); font-size: 0.92rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .tl-body p { margin: 0; font-size: 0.94rem; }
+  .tl-body .tl-title { font-weight: 700; color: var(--ink); display: block; margin-bottom: 3px; }
+
+  .checklist { list-style: none; padding: 0; margin: 18px 0; max-width: 70ch; }
+  .checklist li {
+    padding: 10px 0 10px 30px; border-bottom: 1px solid var(--line); position: relative; font-size: 0.95rem;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li::before {
+    content: ""; position: absolute; left: 4px; top: 16px; width: 8px; height: 8px;
+    border: 1.5px solid var(--accent); border-radius: 1px;
+  }
+  .checklist .chk-title { font-weight: 700; }
+
+  .sources { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  .sources li { font-size: 0.86rem; padding-left: 0; }
+  .sources a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-line); }
+  .sources a:hover { border-bottom-color: var(--accent); }
+  .sources .src-tag { color: var(--ink-faint); font-size: 0.78rem; margin-right: 6px; }
+
+  footer.doc-foot { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 0.8rem; color: var(--ink-faint); }
+</style>
+
+<div class="doc">
+  <header class="cover">
+    <p class="cover-eyebrow">개인 리서치 기록 · 창업입지 / 국물요리</p>
+    <h1>국물요리 상권노트</h1>
+    <p class="cover-sub">
+      기존에 조사해둔 경쟁점포 매출 데이터(오픈업)에서 "대박 상권"의 공통 패턴을 뽑아내고,
+      그 패턴에 들어맞는 신규 후보지와 실제 매물을 찾은 기록.
+    </p>
+    <div class="cover-meta">
+      <span><strong>기준 지역</strong> 경기 남부(평택·오산·화성·용인)</span>
+      <span><strong>기준 데이터</strong> 오픈업 매출 추정 146건</span>
+      <span><strong>최종 정리</strong> 2026-08-17</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="toc">
+      <p class="toc-label">목차</p>
+      <a href="#s1">1. 대박 상권의 공식</a>
+      <a href="#s2">2. 검증된 사례 비교</a>
+      <a href="#s3">3. 신규 후보지 A — 평택고덕</a>
+      <a href="#s4">4. 신규 후보지 B — 용인 이동·남사</a>
+      <a href="#s5">5. 실제 매물 — 고덕동</a>
+      <a href="#s6">6. 종합 판단 · 다음 단계</a>
+      <a href="#s7">7. 자료 출처</a>
+    </nav>
+
+    <main class="content">
+
+      <section id="s1">
+        <div class="section-head">
+          <span class="section-num">01</span>
+          <h2>대박 상권의 공식</h2>
+        </div>
+        <p>
+          오산대역 클러스터(짬뽕지존 오산, 새말해장국, 최미삼순대국 오산 등)가 유독 잘 되는 이유를
+          직접 남겨둔 메모에서부터 다시 확인했다.
+        </p>
+        <div class="note">
+          <span class="note-label">현장 메모</span>
+          "토요일 저녁에도 오산점은 바글바글한데, 고색역은 거의 손님이 없음. 아무래도 오산쪽은
+          먹을 곳이 없나봐."
+        </div>
+        <p>
+          찾아보니 우연이 아니었다. 오산 세교2지구는 <strong>"주거단지·상가 완판, 그런데 인구 대비
+          상업지가 부족한"</strong> 상태로 보도됐다.
+        </p>
+        <div class="flag">
+          <span class="flag-label">공식</span>
+          <strong>대규모 신규 입주(세대수·근로인구 급증) + 상가 공급이 못 따라간 시차 = 기존 몇 안
+          되는 식당에 수요가 몰림.</strong> 이 공식에 맞는 "다음 오산세교"를 찾는 것이 이 문서의 목적이다.
+        </div>
+      </section>
+
+      <section id="s2">
+        <div class="section-head">
+          <span class="section-num">02</span>
+          <h2>검증된 사례 비교 (오픈업 매출 추정)</h2>
+        </div>
+        <p>146개 추적 매장 중 상위권. 모든 값은 <strong>만원 단위 월매출 추정치</strong>다.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>매장</th><th>상권</th><th class="num">월매출(만원)</th><th class="num">환산(억원)</th></tr>
+            </thead>
+            <tbody>
+              <tr class="hl"><td>짬뽕지존 오산</td><td>오산대역</td><td class="num">25,000~30,000</td><td class="num">2.5~3.0</td></tr>
+              <tr><td>김네집</td><td>평택신장동</td><td class="num">25,000~29,000</td><td class="num">2.5~2.9</td></tr>
+              <tr><td>새말해장국</td><td>오산대역</td><td class="num">23,000~27,000</td><td class="num">2.3~2.7</td></tr>
+              <tr><td>살살녹소</td><td>향남역</td><td class="num">22,000~26,000</td><td class="num">2.2~2.6</td></tr>
+              <tr><td>최미삼순대국 오산</td><td>오산대역</td><td class="num">22,000~25,000</td><td class="num">2.2~2.5</td></tr>
+              <tr><td>최미삼순대국(고색점)</td><td>고색동</td><td class="num">15,000~18,000</td><td class="num">1.5~1.8</td></tr>
+              <tr><td>짬뽕지존남사</td><td>남사읍</td><td class="num">13,000~16,000</td><td class="num">1.3~1.6</td></tr>
+              <tr><td>밀토랑바지락칼국수</td><td>처인구유방동</td><td class="num">10,000~13,000</td><td class="num">1.0~1.3</td></tr>
+              <tr><td>프리퍼카페</td><td>평택지산동</td><td class="num">10,000~12,000</td><td class="num">1.0~1.2</td></tr>
+              <tr><td>현대옥 세교점</td><td>평택브레인시티</td><td class="num">8,700~10,000</td><td class="num">0.87~1.0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.82rem;color:var(--ink-faint);">
+          참고: 같은 데이터셋에서 고봉수육국밥(평택지산동)은 1,800~2,700만원으로 하위권 — 상권이
+          아니라 개별 매장 문제로 해석된다(김치 맛 관련 메모 참고).
+        </p>
+      </section>
+
+      <section id="s3">
+        <div class="section-head">
+          <span class="section-num">03</span>
+          <h2>신규 후보지 A — 평택고덕국제신도시</h2>
+        </div>
+        <p><strong>최우선 추천.</strong> 오산세교보다 규모가 훨씬 큰 버전의 같은 패턴.</p>
+        <div class="timeline">
+          <div class="tl-item">
+            <span class="tl-date">2026년</span>
+            <div class="tl-body">
+              <span class="tl-title">연 9,000가구 입주</span>
+              <p>삼성전자 평택캠퍼스(교대근무 포함 상시 수만 명) 배후수요 + 신규 입주민이 겹치는 구간.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-date">2026.06</span>
+            <div class="tl-body">
+              <span class="tl-title">상가 공실 르포 보도</span>
+              <p>"대로변은 채워졌지만 뒤편은 '임대'…아파트 단지 상가 공실도 여전" — 오산세교와 동일한 문구의 현상.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-date">현재</span>
+            <div class="tl-body">
+              <span class="tl-title">1단계 포화, 3단계는 이름</span>
+              <p>1단계(로데오상권)는 이미 자리잡아 경쟁이 치열함. 3단계(2.7만가구)는 분양 시작 단계라 입주까지 수년 남음. <strong>2단계 생활권 이면 상가</strong>가 지금 타이밍.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="s4">
+        <div class="section-head">
+          <span class="section-num">04</span>
+          <h2>신규 후보지 B — 용인 이동·남사읍</h2>
+        </div>
+        <p>이미 검증된 사례(짬뽕지존남사, 13,000~16,000만원) 옆에서 수요가 더 커지는 중인 곳.</p>
+        <div class="timeline">
+          <div class="tl-item">
+            <span class="tl-date">777만㎡</span>
+            <div class="tl-body">
+              <span class="tl-title">첨단시스템반도체 국가산단</span>
+              <p>이동·남사읍 일원(약 235만 평). 삼성전자 주도, 팹(Fab) 6기 조성 계획.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-date">2026 연내</span>
+            <div class="tl-body">
+              <span class="tl-title">조성공사 착공</span>
+              <p>LH가 연내 착공 목표로 조성공사 발주. 국도45호선 확장(4→6~8차로)도 병행.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-date">2028</span>
+            <div class="tl-body">
+              <span class="tl-title">팹 1호기 착공 목표</span>
+              <p>2026~2028년, 부지조성부터 건설까지 <strong>건설 인력이 계속 늘어나는 구간</strong>. 국밥·짬뽕류는 건설 인력 점심 수요와 궁합이 좋은 업종.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="s5">
+        <div class="section-head">
+          <span class="section-num">05</span>
+          <h2>실제 매물 — 고덕동</h2>
+        </div>
+        <p>공개 상가 매물 사이트(다모아부동산)에서 확인한 고덕동·고덕면 현재 매물.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>매물번호</th><th>특징</th><th>조건</th></tr>
+            </thead>
+            <tbody>
+              <tr class="hl">
+                <td>10535</td>
+                <td>삼성도보권, <strong>성업중인 음식점</strong>, 시설완비</td>
+                <td>권리금 1,000만·보증금 3,000만·월세 220만(+VAT), 27평, 1층</td>
+              </tr>
+              <tr>
+                <td>10463</td>
+                <td>삼성도보권, 음식점 시설되어있는 저렴한 상가</td>
+                <td>권리금 1,500만(협의가능)·보증금 2,000만·월세 120만, 30평, 1층</td>
+              </tr>
+              <tr>
+                <td>10544</td>
+                <td>고덕면 소풍정원 인근, 시설완비 <strong>무권리</strong> 대형상가</td>
+                <td>보증금 8,000만·월세 800만(+VAT), 대지 477평, 지상 2층</td>
+              </tr>
+              <tr>
+                <td>10519</td>
+                <td>삼성현장 앞, 수변뷰 상가</td>
+                <td>보증금 2,000만·월세 150만, 27평, 1층</td>
+              </tr>
+              <tr>
+                <td>10507</td>
+                <td>브리티시 1층상가, <strong>렌트프리 6개월 + 반값임대료 6개월</strong></td>
+                <td>보증금 1,200만·월세 90만, 9평, 1층</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="flag">
+          <span class="flag-label">최우선 후보 — 10535</span>
+          이미 삼성 도보권에서 "성업중"인 음식점을 시설 그대로 인수하는 매물. 권리금 1,000만원은
+          고봉수육국밥(권리금 8,000만원·매출 저조)과 정반대 그림 — 이미 장사가 되는 자리를 싸게
+          인수하는 셈이다. 업종을 국물요리로 전환하거나, 기존 장사 이유를 유지한 채 메뉴만 보강해도 된다.
+        </div>
+        <p>
+          10507의 렌트프리 인센티브는 그 자체로 신호다 — 임대인이 공실을 못 채워 조건을 낮췄다는 건
+          "대로변은 채워졌지만 뒤편은 비어있다"는 르포 내용이 지금 실제로 벌어지고 있다는 증거다.
+        </p>
+      </section>
+
+      <section id="s6">
+        <div class="section-head">
+          <span class="section-num">06</span>
+          <h2>종합 판단 · 다음 단계</h2>
+        </div>
+        <ul>
+          <li><strong>1순위</strong>: 평택고덕 10535 — 이미 검증된 음식점 자리, 낮은 권리금, 삼성 도보권.</li>
+          <li><strong>2순위</strong>: 평택고덕 2단계 생활권 이면 상가 추가 스카우팅 — 10463, 10507 등 저비용 진입 옵션.</li>
+          <li><strong>3순위(타이밍 베팅)</strong>: 용인 이동읍 — 반도체 국가산단 착공 초입, 건설 인력 수요가 향후 2~3년 계속 늘어나는 구간.</li>
+        </ul>
+        <h3>확인할 것</h3>
+        <ul>
+          <li>10535 매장의 현재 실제 매출(오픈업 등으로 교차 확인) — 인수 후 얼마나 유지 가능한지</li>
+          <li>고덕동 2단계 생활권의 정확한 세대수·입주율 최신 수치</li>
+          <li>용인 이동읍은 아직 상가 자체가 부족한 단계라, 착공 진행 상황을 몇 개월 더 지켜보며 타이밍 판단</li>
+        </ul>
+      </section>
+
+      <section id="s7">
+        <div class="section-head">
+          <span class="section-num">07</span>
+          <h2>자료 출처</h2>
+        </div>
+        <ul class="sources">
+          <li><span class="src-tag">배경</span><a class="inline-link" href="https://www.etnews.com/20241112000390" target="_blank" rel="noopener">전자신문 — 오산 세교2지구 상가·인구 대비 상업지 부족 현상</a></li>
+          <li><span class="src-tag">배경</span><a class="inline-link" href="https://www.newspim.com/news/view/20260616000950" target="_blank" rel="noopener">뉴스핌 — [르포] 반도체 광풍 평택, 상가 공실은 '숙제'</a></li>
+          <li><span class="src-tag">배경</span><a class="inline-link" href="https://v.daum.net/v/20260709174503936" target="_blank" rel="noopener">다음뉴스 — 용인 반도체 국가산단 조성공사 이달 발주, 연내 착공</a></li>
+          <li><span class="src-tag">배경</span><a class="inline-link" href="https://www.incheonilbo.com/news/articleView.html?idxno=1329418" target="_blank" rel="noopener">인천일보 — 용인 이동·남사읍 반도체 국가산단 인프라 조성 본격화</a></li>
+          <li><span class="src-tag">매물</span><a class="inline-link" href="https://damoabds.com" target="_blank" rel="noopener">평택고덕 다모아부동산 — 고덕동·고덕면 상가 매물</a></li>
+        </ul>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="doc-foot">
+    매출 추정치는 상업용 부동산 데이터 서비스(오픈업)의 추정값이며 실제와 다를 수 있다. 매물 정보는
+    공개 게시 시점 기준이며 변동될 수 있다. 이 문서는 개인 리서치 목적의 요약이며, 창업·투자 판단에
+    대한 조언이 아니다.
+  </footer>
+</div>

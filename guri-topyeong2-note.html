@@ -1,0 +1,632 @@
+<title>구리토평2 조사노트</title>
+<style>
+  :root {
+    --paper: #f7f5f0;
+    --paper-raised: #fffefb;
+    --ink: #1e2430;
+    --ink-soft: #565f74;
+    --ink-faint: #8b8f7f;
+    --line: #dad5c8;
+    --line-strong: #c3bda9;
+    --accent: #1f3a5f;
+    --accent-soft: #e8edf3;
+    --accent-line: #b9c8db;
+    --seal: #a8342a;
+    --seal-soft: #f5e6e3;
+    --seal-line: #ddb3ac;
+    --font-display: "Noto Serif KR", "Apple SD Gothic Neo", AppleMyungjo, Batang, "바탕", serif;
+    --font-body: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #15171d;
+      --paper-raised: #1b1e26;
+      --ink: #e7e5dd;
+      --ink-soft: #a7ac9e;
+      --ink-faint: #6f7566;
+      --line: #33353c;
+      --line-strong: #45484f;
+      --accent: #8fabd4;
+      --accent-soft: #202a3c;
+      --accent-line: #37455e;
+      --seal: #dd8b7f;
+      --seal-soft: #362320;
+      --seal-line: #5a3733;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #15171d;
+    --paper-raised: #1b1e26;
+    --ink: #e7e5dd;
+    --ink-soft: #a7ac9e;
+    --ink-faint: #6f7566;
+    --line: #33353c;
+    --line-strong: #45484f;
+    --accent: #8fabd4;
+    --accent-soft: #202a3c;
+    --accent-line: #37455e;
+    --seal: #dd8b7f;
+    --seal-soft: #362320;
+    --seal-line: #5a3733;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .doc {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px 96px;
+  }
+
+  /* ---------- Cover ---------- */
+  .cover {
+    padding: 56px 0 32px;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 40px;
+  }
+  .cover-eyebrow {
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--seal);
+    font-weight: 700;
+    margin: 0 0 14px;
+  }
+  .cover h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.2vw, 3.05rem);
+    font-weight: 700;
+    margin: 0 0 14px;
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+  .cover-sub {
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    max-width: 62ch;
+    margin: 0 0 22px;
+  }
+  .cover-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    font-size: 0.85rem;
+    color: var(--ink-faint);
+    font-variant-numeric: tabular-nums;
+  }
+  .cover-meta strong { color: var(--ink-soft); font-weight: 600; }
+
+  /* ---------- Layout ---------- */
+  .layout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 48px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+  }
+
+  .toc {
+    position: sticky;
+    top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 0.86rem;
+    padding-bottom: 24px;
+  }
+  @media (max-width: 860px) {
+    .toc { position: static; }
+  }
+  .toc-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 10px;
+    font-weight: 700;
+  }
+  .toc a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    padding: 6px 0 6px 12px;
+    border-left: 2px solid var(--line);
+    transition: border-color .15s, color .15s;
+  }
+  .toc a:hover, .toc a:focus-visible {
+    color: var(--accent);
+    border-left-color: var(--accent);
+  }
+
+  main.content {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+  }
+
+  section { scroll-margin-top: 20px; }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+  }
+  .section-num {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  h3 {
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+    font-weight: 700;
+    margin: 26px 0 10px;
+  }
+
+  p { margin: 0 0 14px; max-width: 72ch; }
+  p:last-child { margin-bottom: 0; }
+
+  ul, ol { margin: 0 0 14px; padding-left: 1.3em; max-width: 70ch; }
+  li { margin-bottom: 6px; }
+  li::marker { color: var(--ink-faint); }
+
+  strong { font-weight: 700; color: var(--ink); }
+
+  a.inline-link { color: var(--accent); }
+
+  /* ---------- Callouts ---------- */
+  .note, .flag {
+    border-radius: 3px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 0.94rem;
+    max-width: 70ch;
+  }
+  .note {
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-line);
+  }
+  .flag {
+    background: var(--seal-soft);
+    border: 1px solid var(--seal-line);
+  }
+  .note-label, .flag-label {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .note-label { color: var(--accent); }
+  .flag-label { color: var(--seal); }
+
+  /* ---------- Tables ---------- */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 18px 0;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 460px;
+    font-size: 0.88rem;
+    background: var(--paper-raised);
+  }
+  caption {
+    text-align: left;
+    font-size: 0.8rem;
+    color: var(--ink-faint);
+    padding: 10px 14px 0;
+  }
+  th, td {
+    padding: 9px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  thead th {
+    font-size: 0.74rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    font-weight: 700;
+    border-bottom: 1px solid var(--line-strong);
+  }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr.hl td { background: var(--seal-soft); font-weight: 600; }
+  tbody tr.hl-accent td { background: var(--accent-soft); font-weight: 600; }
+
+  /* ---------- Timeline ---------- */
+  .timeline { display: flex; flex-direction: column; gap: 0; margin: 18px 0; max-width: 70ch; }
+  .tl-item {
+    display: grid;
+    grid-template-columns: 108px 1fr;
+    gap: 18px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .tl-item:last-child { border-bottom: none; }
+  .tl-date {
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .tl-body p { margin: 0; font-size: 0.94rem; }
+  .tl-body .tl-title { font-weight: 700; color: var(--ink); display: block; margin-bottom: 3px; }
+
+  /* ---------- Checklist ---------- */
+  .checklist { list-style: none; padding: 0; margin: 18px 0; max-width: 70ch; }
+  .checklist li {
+    padding: 10px 0 10px 30px;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    font-size: 0.95rem;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 16px;
+    width: 8px;
+    height: 8px;
+    border: 1.5px solid var(--accent);
+    border-radius: 1px;
+  }
+  .checklist .chk-title { font-weight: 700; }
+
+  /* ---------- Sources ---------- */
+  .sources { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  .sources li { font-size: 0.86rem; padding-left: 0; }
+  .sources a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-line); }
+  .sources a:hover { border-bottom-color: var(--accent); }
+  .sources .src-tag { color: var(--ink-faint); font-size: 0.78rem; margin-right: 6px; }
+
+  footer.doc-foot {
+    margin-top: 64px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 0.8rem;
+    color: var(--ink-faint);
+  }
+</style>
+
+<div class="doc">
+  <header class="cover">
+    <p class="cover-eyebrow">개인 리서치 기록 · 부동산 / 공공주택지구</p>
+    <h1>구리토평2 조사노트</h1>
+    <p class="cover-sub">
+      구리토평2 공공주택지구의 협의양도인택지(딱지) 제도, 사업 연혁, 재지정 조짐,
+      그리고 지분 쪼개기 여부를 확인하기 위해 국토부 실거래가 공개시스템을 직접 조회한 기록입니다.
+    </p>
+    <div class="cover-meta">
+      <span><strong>대상지</strong> 경기 구리시 토평동·교문동 일원</span>
+      <span><strong>조사 범위</strong> 2020년 ~ 2026년 실거래</span>
+      <span><strong>최종 정리</strong> 2026-08-17</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="toc">
+      <p class="toc-label">목차</p>
+      <a href="#s1">1. 협의양도인택지 제도</a>
+      <a href="#s2">2. 사업 연혁</a>
+      <a href="#s3">3. 재지정 조짐 체크리스트</a>
+      <a href="#s4">4. 지분 쪼개기 조사 방법</a>
+      <a href="#s5">5. 지분거래 비율 조사 결과</a>
+      <a href="#s6">6. 거래량·평당단가 추이</a>
+      <a href="#s7">7. 종합 판단 · 다음 확인 사항</a>
+      <a href="#s8">8. 자료 출처</a>
+    </nav>
+
+    <main class="content">
+
+      <section id="s1">
+        <div class="section-head">
+          <span class="section-num">01</span>
+          <h2>협의양도인택지(속칭 '딱지') 제도</h2>
+        </div>
+        <p>
+          공공주택지구로 수용되는 토지 소유자에게 현금 보상 외에 별도 택지(입주권)를 공급하는 제도.
+          속칭 '딱지'로 불린다.
+        </p>
+        <h3>권리산정기준일</h3>
+        <p>
+          원칙적으로 <strong>주민공람공고일</strong>을 기준으로, 그 <strong>1년 전부터 계속 토지를 소유</strong>한
+          사람에게만 자격이 주어진다. 2021년 광명시흥 LH 사태 이후, 공고 직전 단기 매입을 막기 위해
+          국토부가 시행령을 개정하며 도입됐다.
+        </p>
+        <h3>소유기간별 순위</h3>
+        <p>1년 이상 5년 미만 소유 시 2순위, <strong>5년 이상</strong> 계속 소유 시 1순위로 공급 우선순위가 갈린다.</p>
+        <div class="note">
+          <span class="note-label">구분 주의</span>
+          <strong>이주자택지</strong>는 별개 제도로, 소유가 아닌 <strong>실거주</strong> 요건(고시일 1년 전부터 거주)을 따진다. 협의양도인택지와 혼동하지 않을 것.
+        </div>
+        <div class="flag">
+          <span class="flag-label">미확인 사항</span>
+          구리토평2의 정확한 권리산정기준일(주민공람공고일)은 아직 확인하지 못했다. 후보지 발표일(2023.11.15)의
+          1년 전인 <strong>2022년 11월경</strong>으로 가정하고 이후 분석을 진행했으나, 실제 날짜는 구리시청
+          고시/공고 게시판에서 원문으로 확인 필요.
+        </div>
+      </section>
+
+      <section id="s2">
+        <div class="section-head">
+          <span class="section-num">02</span>
+          <h2>구리토평2 사업 연혁</h2>
+        </div>
+        <p>민간개발(구리월드디자인시티) 실패 이후, 공공주택지구 방식으로 성격을 바꿔 재추진된 케이스.</p>
+        <div class="timeline">
+          <div class="tl-item">
+            <span class="tl-date">2007–2020</span>
+            <div class="tl-body">
+              <span class="tl-title">구리월드디자인시티(GWDC) 추진</span>
+              <p>박영순 전 시장 주도로 81만㎡ 부지에 민간투자 방식 개발 추진. 안승남 전 시장이 계승.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-date">2020.07</span>
+            <div class="tl-body">
+              <span class="tl-title">GWDC 사업 종료</span>
+              <p>실질적 사업전략·추진조직·투자주체 부재를 사유로 종료.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-date">2023.11.15</span>
+            <div class="tl-body">
+              <span class="tl-title">신규 공공택지 후보지 발표</span>
+              <p>국토부, 수도권 3개 지구 6.55만호 공급대책의 하나로 구리토평2(1만8,500호) 발표.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-date">2025.12.31</span>
+            <div class="tl-body">
+              <span class="tl-title">공공주택지구 지정·고시</span>
+              <p>국토부 고시 제2025-867호. 약 275만6,748㎡(83만 평), 2만2,000세대로 확대.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-date">2027 하반기</span>
+            <div class="tl-body">
+              <span class="tl-title">지구계획 승인 · 보상 개시(예정)</span>
+              <p>공공주택특별법 제16조에 따라 지정·고시일로부터 1년 이내 지구계획 승인 신청.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-date">2029 하반기 → 2034.12</span>
+            <div class="tl-body">
+              <span class="tl-title">착공 → 준공(목표)</span>
+              <p>조성공사 착수 후 준공까지 장기 로드맵.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="s3">
+        <div class="section-head">
+          <span class="section-num">03</span>
+          <h2>재지정 조짐 파악 체크리스트</h2>
+        </div>
+        <p>무산됐던 개발계획이 재지정되기 전, 대체로 아래 순서의 선행 신호가 순차적으로 나타난다.</p>
+        <ul class="checklist">
+          <li><span class="chk-title">국토부 정기 공급대책 발표 주기</span> — 몇 년 간격의 "수도권 주택공급 확대방안" 류 대책에 후보지로 묶여 언급되는지</li>
+          <li><span class="chk-title">지자체장·지역 국회의원의 공개 건의·공약</span> — 재추진 건의, 총선 공약 포함 여부</li>
+          <li><span class="chk-title">그린벨트 해제 논의</span> — 국토부·지자체의 개발제한구역 해제 방침 발표</li>
+          <li><span class="chk-title">타당성조사·용역 발주</span> — LH·국토부 산하기관의 나라장터 용역 공고</li>
+          <li><span class="chk-title">전략환경영향평가 등 행정절차 착수</span> — 환경영향평가·교통영향평가 문서 게시</li>
+          <li><span class="chk-title">토지 거래량·지분 쪼개기 급증</span> — 시장이 먼저 반응하는 역신호</li>
+          <li><span class="chk-title">도시기본계획상 시가화예정용지 편입</span> — 향후 개발 후보 근거가 사전에 마련돼 있는지</li>
+        </ul>
+      </section>
+
+      <section id="s4">
+        <div class="section-head">
+          <span class="section-num">04</span>
+          <h2>지분 쪼개기 조사 방법</h2>
+        </div>
+        <p>개인이 공개 데이터만으로 상당 부분 직접 확인할 수 있다.</p>
+        <h3>국토부 실거래가 공개시스템 (rt.molit.go.kr)</h3>
+        <p>
+          무료·로그인 불필요. 토지 &gt; GIS 지도 &gt; 주소 선택(시도/시군구/읍면동) 후 연도·지목·용도지역 필터로
+          조회. "구분" 컬럼에 <strong>지분</strong> 표기 여부와 건수 비율을 연도·월별로 집계하면 이상 시점을 잡아낼 수 있다.
+        </p>
+        <h3>등기부등본 (인터넷등기소, 건당 700~1,000원)</h3>
+        <p>특정 지번을 안다면 가장 확실. 공유자 수, 지분 비율, 접수일자(취득 시점)를 직접 확인.</p>
+        <h3>토지(임야)대장 (정부24, 무료)</h3>
+        <p>필지 분할 이력 확인 — 원래 한 필지가 발표 전후로 여러 필지로 쪼개졌는지.</p>
+        <h3>기타</h3>
+        <p>
+          토지이음(토지거래허가구역 지정 여부), 국토부·지자체 기획조사 결과 보도자료, 필요 시 국토부·LH
+          대상 정보공개청구.
+        </p>
+      </section>
+
+      <section id="s5">
+        <div class="section-head">
+          <span class="section-num">05</span>
+          <h2>지분거래 비율 조사 결과</h2>
+        </div>
+        <p>실거래가 공개시스템에서 토평동·교문동 토지 매매 내역을 연도·월별로 직접 집계.</p>
+
+        <h3>토평동 — 연도별 지분거래 비율</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>연도</th><th class="num">전체 거래</th><th class="num">지분 거래</th><th class="num">비율</th><th>비고</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>2020</td><td class="num">45건</td><td class="num">4건</td><td class="num">8.9%</td><td>—</td></tr>
+              <tr><td>2021</td><td class="num">62건</td><td class="num">4건</td><td class="num">6.5%</td><td>1건은 이후 정상거래로 재신고(사실상 취소)</td></tr>
+              <tr><td>2022</td><td class="num">50건</td><td class="num">6건</td><td class="num">12.0%</td><td>—</td></tr>
+              <tr><td>2023 (~11월)</td><td class="num">21건</td><td class="num">1건</td><td class="num">4.8%</td><td>후보지 발표(11.15) 해</td></tr>
+              <tr><td>2024</td><td class="num">18건</td><td class="num">0건</td><td class="num">0%</td><td>—</td></tr>
+              <tr class="hl"><td>2025 (8·11월)</td><td class="num">5건</td><td class="num">4건</td><td class="num">80%</td><td>11월만 보면 4/4 = 100%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="flag">
+          <span class="flag-label">이상 신호</span>
+          지구지정·고시(2025.12.31) 직전인 <strong>2025년 11월, 토평동 토지 거래 4건 전부가 지분 매매</strong>였다.
+          모두 개발제한구역 내 "전(밭)"이며, 33㎡짜리 자투리 지분이 1억원에 거래되는 등 소규모 면적 대비
+          단가가 유독 높은 건도 포함.
+        </div>
+
+        <div class="note">
+          <span class="note-label">기준일 추정 구간 대조</span>
+          권리산정기준일을 2022년 11월경으로 가정하고 그 직전 구간(2022.08–2022.11)을 따로 확인한 결과,
+          <strong>이 4개월간 지분 거래는 0건</strong>(전체 13건)이었다. 기준일 임박 시점에 몰리는 전형적
+          지분 쪼개기 패턴은 이 구간에서 보이지 않는다.
+        </div>
+
+        <h3>교문동 — 2025년 지분거래 비율</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>시기</th><th class="num">전체 거래</th><th class="num">지분 거래</th><th class="num">비율</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>2025.08</td><td class="num">4건</td><td class="num">3건</td><td class="num">75%</td></tr>
+              <tr><td>2025.10</td><td class="num">7건</td><td class="num">5건</td><td class="num">71%</td></tr>
+              <tr class="hl"><td>2025년 전체</td><td class="num">28건</td><td class="num">9건</td><td class="num">32%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          2025년 10월 거래 중 서울 강동구 거주자가 매수한 임야 지분 3건은 거래금액이 "1만원"으로 신고돼
+          시세 반영 거래보다는 <strong>가족 간 지분 정리(상속·증여성 분할) 가능성</strong>이 있다.
+        </p>
+
+        <div class="note">
+          <span class="note-label">해석상 유의</span>
+          지분 거래 = 투기가 아니다. 상속·가족 간 정리, 공동 매입 등 정당한 사유도 섞여 있다. 표본이
+          월 4~7건 수준으로 작아 한두 건만 바뀌어도 비율이 크게 흔들린다.
+        </div>
+      </section>
+
+      <section id="s6">
+        <div class="section-head">
+          <span class="section-num">06</span>
+          <h2>거래량 · 평당단가 추이 (2020–2026)</h2>
+        </div>
+
+        <h3>전체 거래량 (토평동, 전체 지목)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>연도</th><th class="num">거래건수</th></tr></thead>
+            <tbody>
+              <tr><td>2020</td><td class="num">45건</td></tr>
+              <tr><td>2021</td><td class="num">62건</td></tr>
+              <tr class="hl-accent"><td>2022</td><td class="num">50건</td></tr>
+              <tr><td>2023 (~11월)</td><td class="num">21건</td></tr>
+              <tr><td>2024</td><td class="num">18건</td></tr>
+              <tr><td>2025</td><td class="num">5건</td></tr>
+              <tr><td>2026</td><td class="num">0건</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>평당 단가 (개발제한구역 "전"만 필터링)</h3>
+        <p>지목·용도지역이 섞이면 단가 차이가 커서 왜곡되므로, 이 지역 절대다수를 차지하는 "전+개발제한구역"만 따로 계산.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>취소(해제신고) 거래는 제외한 유효 거래 기준. 1평 = 3.3058㎡</caption>
+            <thead>
+              <tr><th>연도</th><th class="num">거래건수</th><th class="num">총면적</th><th class="num">총거래금액</th><th class="num">평당단가</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>2020</td><td class="num">14건</td><td class="num">7,768평</td><td class="num">141.6억원</td><td class="num">182만원</td></tr>
+              <tr><td>2021</td><td class="num">15건</td><td class="num">5,236평</td><td class="num">96.9억원</td><td class="num">185만원</td></tr>
+              <tr class="hl-accent"><td>2022</td><td class="num">24건</td><td class="num">6,752평</td><td class="num">166.3억원</td><td class="num">246만원</td></tr>
+              <tr><td>2023</td><td class="num">3건</td><td class="num">810평</td><td class="num">22.1억원</td><td class="num">273만원</td></tr>
+              <tr><td>2024</td><td class="num">1건</td><td class="num">280평</td><td class="num">5.3억원</td><td class="num">190만원</td></tr>
+              <tr><td>2025</td><td class="num">4건*</td><td class="num">645평</td><td class="num">12.4억원</td><td class="num">192만원</td></tr>
+              <tr><td>2026</td><td class="num">0건</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.82rem;color:var(--ink-faint);">* 2025년 4건은 전량 지분 거래. 33㎡ 자투리 지분(평당 약 1,000만원)이 평균을 끌어올림 — 제외 시 나머지 3건 평균은 180만원대.</p>
+
+        <div class="note">
+          <span class="note-label">핵심 판단 — 2022년 시장 선반영</span>
+          <strong>2022년은 거래건수(24건)와 평당단가(246만원, 전년 대비 +33%)가 함께 뛴 유일한 해</strong>다.
+          공식 후보지 발표는 2023.11이었지만, 시장은 그보다 1년 이상 앞서 반응했다고 볼 수 있다.
+          이후 2023년(발표 해) 273만원으로 정점을 찍고, 지정·고시가 확정된 2024~2025년은 오히려
+          190만원대로 낮아졌다 — 다만 이 구간은 연 1~4건뿐이라 통계적 신뢰도는 낮다.
+        </div>
+      </section>
+
+      <section id="s7">
+        <div class="section-head">
+          <span class="section-num">07</span>
+          <h2>종합 판단 · 다음 확인 사항</h2>
+        </div>
+        <ul>
+          <li><strong>2020~2023년 구간</strong>은 조직적 지분 쪼개기 정황이 약하다. 특히 추정 기준일 직전(2022.08–11)에 지분 거래가 전혀 없었다.</li>
+          <li><strong>2022년</strong> 거래량·가격이 함께 상승 — 공식 발표 전 시장 선반영 가능성이 가장 높은 해.</li>
+          <li><strong>2025년 8~11월(지정·고시 직전)</strong>은 토평동·교문동 모두 지분거래 비율이 이례적으로 높음(71~100%) — 다만 기준일이 이미 지난 시점이라 협의양도인택지 목적보다는 단순 투자 또는 가족 간 지분 정리일 가능성.</li>
+        </ul>
+        <h3>다음에 확인할 것</h3>
+        <ul>
+          <li>구리시청 고시/공고 게시판에서 <strong>정확한 권리산정기준일(주민공람공고일)</strong> 원문 확인</li>
+          <li>2025년 하반기 의심 지번(교문동 10월 임야 3필지 등)의 <strong>등기부등본</strong> 대조 — 실공유자 수·취득일자</li>
+          <li>국토부·구리시 대상 <strong>기획조사 여부 정보공개청구</strong></li>
+        </ul>
+      </section>
+
+      <section id="s8">
+        <div class="section-head">
+          <span class="section-num">08</span>
+          <h2>자료 출처</h2>
+        </div>
+        <ul class="sources">
+          <li><span class="src-tag">실거래</span><a class="inline-link" href="https://rt.molit.go.kr" target="_blank" rel="noopener">국토교통부 실거래가 공개시스템 — 토평동·교문동 직접 조회 (2020–2026)</a></li>
+          <li><span class="src-tag">뉴스</span><a class="inline-link" href="https://www.gnnews.org/news/articleView.html?idxno=11355" target="_blank" rel="noopener">구리남양주뉴스 — 토평2 공공택지 2년 만에 지구지정</a></li>
+          <li><span class="src-tag">뉴스</span><a class="inline-link" href="https://www.koreatimenews.com/news/article.html?no=1037534" target="_blank" rel="noopener">코리아타임뉴스 — 구리토평2 공공주택지구 지정·고시</a></li>
+          <li><span class="src-tag">제도</span><a class="inline-link" href="https://news.mtn.co.kr/news-detail/2021052617034165572" target="_blank" rel="noopener">머니투데이방송 — 신규택지 주민공람 1년전부터 토지소유해야 협의양도택지</a></li>
+          <li><span class="src-tag">제도</span><a class="inline-link" href="https://www.ksilbo.co.kr/news/articleView.html?idxno=901562" target="_blank" rel="noopener">경상일보 — 협의양도인택지, 공람 1년전 지주에 공급</a></li>
+          <li><span class="src-tag">사례</span><a class="inline-link" href="https://www.newspim.com/news/view/20260707000770" target="_blank" rel="noopener">뉴스핌 — 광주 군공항 이전 앞두고 지분 쪼개기 거래 조짐</a></li>
+          <li><span class="src-tag">고시</span><a class="inline-link" href="https://www.guri.go.kr/www/selectGosiNttView.do?pageUnit=10&pageIndex=2&searchCnd=all&key=387&searchGosiSe=01%2C04%2C06&gosiNttNo=40290" target="_blank" rel="noopener">구리시청 — 고시/공고 게시판</a></li>
+          <li><span class="src-tag">문서</span><a class="inline-link" href="https://www.molit.go.kr/LCMS/DWN.jsp?fold=/N01_B/&fileName=%EA%B3%B5%EA%B3%A0%EB%AC%B8(%EA%B5%AC%EB%A6%AC%ED%86%A0%ED%8F%892)%EC%88%98%EC%A0%95.pdf" target="_blank" rel="noopener">국토교통부 — 전략환경영향평가 관련 공고문</a></li>
+        </ul>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="doc-foot">
+    법률·재산상 권리(권리산정기준일, 협의양도인택지 자격 등)의 최종 판단은 구리시청·국토교통부 공식 고시문
+    원문 또는 변호사·감정평가사 확인이 필요합니다. 이 문서는 개인 리서치 목적의 요약이며 법적 효력이 없습니다.
+  </footer>
+</div>

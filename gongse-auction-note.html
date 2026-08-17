@@ -1,0 +1,407 @@
+<title>공세동 경매노트</title>
+<style>
+  :root {
+    --paper: #f7f5f0;
+    --paper-raised: #fffefb;
+    --ink: #1e2430;
+    --ink-soft: #565f74;
+    --ink-faint: #8b8f7f;
+    --line: #dad5c8;
+    --line-strong: #c3bda9;
+    --accent: #1f3a5f;
+    --accent-soft: #e8edf3;
+    --accent-line: #b9c8db;
+    --seal: #a8342a;
+    --seal-soft: #f5e6e3;
+    --seal-line: #ddb3ac;
+    --font-display: "Noto Serif KR", "Apple SD Gothic Neo", AppleMyungjo, Batang, "바탕", serif;
+    --font-body: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #15171d;
+      --paper-raised: #1b1e26;
+      --ink: #e7e5dd;
+      --ink-soft: #a7ac9e;
+      --ink-faint: #6f7566;
+      --line: #33353c;
+      --line-strong: #45484f;
+      --accent: #8fabd4;
+      --accent-soft: #202a3c;
+      --accent-line: #37455e;
+      --seal: #dd8b7f;
+      --seal-soft: #362320;
+      --seal-line: #5a3733;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #15171d;
+    --paper-raised: #1b1e26;
+    --ink: #e7e5dd;
+    --ink-soft: #a7ac9e;
+    --ink-faint: #6f7566;
+    --line: #33353c;
+    --line-strong: #45484f;
+    --accent: #8fabd4;
+    --accent-soft: #202a3c;
+    --accent-line: #37455e;
+    --seal: #dd8b7f;
+    --seal-soft: #362320;
+    --seal-line: #5a3733;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .doc { max-width: 1180px; margin: 0 auto; padding: 0 24px 96px; }
+
+  .cover { padding: 56px 0 32px; border-bottom: 2px solid var(--ink); margin-bottom: 40px; }
+  .cover-eyebrow {
+    font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--seal); font-weight: 700; margin: 0 0 14px;
+  }
+  .cover h1 {
+    font-family: var(--font-display); font-size: clamp(2rem, 4.2vw, 3.05rem);
+    font-weight: 700; margin: 0 0 14px; text-wrap: balance; letter-spacing: -0.01em;
+  }
+  .cover-sub { font-size: 1.05rem; color: var(--ink-soft); max-width: 62ch; margin: 0 0 22px; }
+  .cover-meta {
+    display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 0.85rem;
+    color: var(--ink-faint); font-variant-numeric: tabular-nums;
+  }
+  .cover-meta strong { color: var(--ink-soft); font-weight: 600; }
+
+  .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; align-items: start; }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+
+  .toc {
+    position: sticky; top: 24px; display: flex; flex-direction: column;
+    gap: 2px; font-size: 0.86rem; padding-bottom: 24px;
+  }
+  @media (max-width: 860px) { .toc { position: static; } }
+  .toc-label {
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink-faint); margin: 0 0 10px; font-weight: 700;
+  }
+  .toc a {
+    color: var(--ink-soft); text-decoration: none; padding: 6px 0 6px 12px;
+    border-left: 2px solid var(--line); transition: border-color .15s, color .15s;
+  }
+  .toc a:hover, .toc a:focus-visible { color: var(--accent); border-left-color: var(--accent); }
+
+  main.content { min-width: 0; display: flex; flex-direction: column; gap: 56px; }
+  section { scroll-margin-top: 20px; }
+
+  .section-head {
+    display: flex; align-items: baseline; gap: 14px; margin-bottom: 18px;
+    border-bottom: 1px solid var(--line); padding-bottom: 12px;
+  }
+  .section-num { font-family: var(--font-display); font-size: 1.05rem; color: var(--accent); font-variant-numeric: tabular-nums; flex-shrink: 0; }
+  h2 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; margin: 0; text-wrap: balance; }
+  h3 { font-family: var(--font-display); font-size: 1.12rem; font-weight: 700; margin: 26px 0 10px; }
+
+  p { margin: 0 0 14px; max-width: 72ch; }
+  p:last-child { margin-bottom: 0; }
+  ul, ol { margin: 0 0 14px; padding-left: 1.3em; max-width: 70ch; }
+  li { margin-bottom: 6px; }
+  li::marker { color: var(--ink-faint); }
+  strong { font-weight: 700; color: var(--ink); }
+  a.inline-link { color: var(--accent); }
+
+  .note, .flag {
+    border-radius: 3px; padding: 14px 18px; margin: 16px 0; font-size: 0.94rem; max-width: 70ch;
+  }
+  .note { background: var(--accent-soft); border: 1px solid var(--accent-line); }
+  .flag { background: var(--seal-soft); border: 1px solid var(--seal-line); }
+  .note-label, .flag-label {
+    display: block; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    font-weight: 700; margin-bottom: 6px;
+  }
+  .note-label { color: var(--accent); }
+  .flag-label { color: var(--seal); }
+
+  .table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--line); border-radius: 4px; }
+  table { border-collapse: collapse; width: 100%; min-width: 460px; font-size: 0.88rem; background: var(--paper-raised); }
+  caption { text-align: left; font-size: 0.8rem; color: var(--ink-faint); padding: 10px 14px 0; }
+  th, td { padding: 9px 14px; text-align: left; border-bottom: 1px solid var(--line); }
+  thead th {
+    font-size: 0.74rem; letter-spacing: 0.05em; text-transform: uppercase;
+    color: var(--ink-faint); font-weight: 700; border-bottom: 1px solid var(--line-strong);
+  }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr.hl td { background: var(--seal-soft); font-weight: 600; }
+  tbody tr.hl-accent td { background: var(--accent-soft); font-weight: 600; }
+
+  .timeline { display: flex; flex-direction: column; gap: 0; margin: 18px 0; max-width: 70ch; }
+  .tl-item { display: grid; grid-template-columns: 108px 1fr; gap: 18px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .tl-item:last-child { border-bottom: none; }
+  .tl-date { font-family: var(--font-display); font-size: 0.92rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .tl-body p { margin: 0; font-size: 0.94rem; }
+  .tl-body .tl-title { font-weight: 700; color: var(--ink); display: block; margin-bottom: 3px; }
+
+  .checklist { list-style: none; padding: 0; margin: 18px 0; max-width: 70ch; }
+  .checklist li {
+    padding: 10px 0 10px 30px; border-bottom: 1px solid var(--line); position: relative; font-size: 0.95rem;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li::before {
+    content: ""; position: absolute; left: 4px; top: 16px; width: 8px; height: 8px;
+    border: 1.5px solid var(--seal); border-radius: 1px;
+  }
+  .checklist .chk-title { font-weight: 700; }
+
+  .party-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; max-width: 76ch; }
+  @media (max-width: 640px) { .party-grid { grid-template-columns: 1fr; } }
+  .party-card { border: 1px solid var(--line); border-radius: 4px; padding: 16px 18px; background: var(--paper-raised); }
+  .party-card h4 { font-family: var(--font-display); font-size: 0.98rem; margin: 0 0 10px; }
+  .party-card .role { font-size: 0.78rem; color: var(--ink-faint); }
+  .party-card .name { font-weight: 700; }
+  .party-card .overlap { color: var(--seal); }
+
+  .sources { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  .sources li { font-size: 0.86rem; padding-left: 0; }
+  .sources a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-line); }
+  .sources a:hover { border-bottom-color: var(--accent); }
+  .sources .src-tag { color: var(--ink-faint); font-size: 0.78rem; margin-right: 6px; }
+
+  footer.doc-foot { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 0.8rem; color: var(--ink-faint); }
+</style>
+
+<div class="doc">
+  <header class="cover">
+    <p class="cover-eyebrow">개인 리서치 기록 · 법원경매 / 토지</p>
+    <h1>공세동 경매노트</h1>
+    <p class="cover-sub">
+      수원지방법원 2025타경51447(경매20계)·2025타경51706(경매17계) — 용인시 기흥구 공세동 소재
+      지분 경매 물건 2건을 법원경매정보·실거래가 공개시스템으로 직접 조회해 배경과 리스크를 정리한 기록.
+    </p>
+    <div class="cover-meta">
+      <span><strong>대상지</strong> 경기 용인시 기흥구 공세동</span>
+      <span><strong>법원</strong> 수원지방법원 경매17계·20계</span>
+      <span><strong>최종 정리</strong> 2026-08-17</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="toc">
+      <p class="toc-label">목차</p>
+      <a href="#s1">1. 물건 개요</a>
+      <a href="#s2">2. 배경 — 공세복합단지 20년사</a>
+      <a href="#s3">3. 공유자 구조 분석</a>
+      <a href="#s4">4. 가격 분석</a>
+      <a href="#s5">5. 핵심 리스크</a>
+      <a href="#s6">6. 성장성 판단</a>
+      <a href="#s7">7. 결론 · 실사 체크리스트</a>
+      <a href="#s8">8. 자료 출처</a>
+    </nav>
+
+    <main class="content">
+
+      <section id="s1">
+        <div class="section-head">
+          <span class="section-num">01</span>
+          <h2>물건 개요</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th></th><th>2025타경51447 (경매20계)</th><th>2025타경51706 (경매17계)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>소재지</td><td>공세동 142-4·142-9·143-3·143-9(완전소유) + 142-6·140-3 도로(지분)</td><td>공세동 142-5(완전소유) + 142-6·140-3 도로(지분)</td></tr>
+              <tr><td>채무자</td><td>차OO</td><td>석OO</td></tr>
+              <tr><td class="num">감정가</td><td class="num">27억 3,700만원</td><td class="num">6억 494만원</td></tr>
+              <tr><td class="num">최저매각가</td><td class="num">9억 3,879만원 (34%, 3회 유찰)</td><td class="num">2억 750만원 (34%, 유찰)</td></tr>
+              <tr><td class="num">청구금액</td><td class="num">18억 9,800만원</td><td class="num">4억 2,824만원</td></tr>
+              <tr><td>다음 매각기일</td><td>2026.08.25</td><td>2026.09.08</td></tr>
+              <tr><td>접수일자</td><td>2025.01.10</td><td>2025.01.13</td></tr>
+              <tr><td>종국결과</td><td>미종국</td><td>미종국</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note">
+          <span class="note-label">지목 비고</span>
+          목록 1~4(142-4·142-9·143-3·143-9)는 공부상 "답"이나 현황은 <strong>주거나지 상태</strong>이며,
+          <strong>건축허가지</strong>로 기재돼 있다. 목록 5·6(도로)은 두 사건 모두 <strong>지분매각</strong>이다.
+        </div>
+      </section>
+
+      <section id="s2">
+        <div class="section-head">
+          <span class="section-num">02</span>
+          <h2>배경 — 공세복합단지 20년사</h2>
+        </div>
+        <p>왜 337㎡짜리 균일한 소구획이 여럿이고, 도로만 따로 지분으로 쪼개져 있는지 — 찾아보니 20년 넘은 사연이 있다.</p>
+        <div class="timeline">
+          <div class="tl-item">
+            <span class="tl-date">1999</span>
+            <div class="tl-body">
+              <span class="tl-title">공세복합단지 개발 착수</span>
+              <p>'지역균형개발 및 지방중소기업육성에 관한 법률'에 따라 공세동 717번지 일원 52만630㎡ 복합단지 개발 시작. 개별 소구획으로 분양.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-date">2000년대</span>
+            <div class="tl-body">
+              <span class="tl-title">시행사 파산 · 사업 중단</span>
+              <p>근거 법령 폐지와 시행사 파산으로 사업 중단. 도로 등 기반시설 미준공 상태로 10년 넘게 방치. 토지주들이 재산권 행사 불가.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-date">2021.09.28</span>
+            <div class="tl-body">
+              <span class="tl-title">지구단위계획 수립·고시</span>
+              <p>용인시가 뒤늦게 지구단위계획을 고시. 미준공 도시계획도로 3개 노선, 소공원 1곳, 공공공지 1곳을 예산 반영 없이 확보 — 개발 재개 여건 마련.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-date">2025.01</span>
+            <div class="tl-body">
+              <span class="tl-title">경매 2건 접수</span>
+              <p>차OO(51447), 석OO(51706) 소유 지분이 각각 다른 채권자에 의해 임의경매 개시.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-date">2026.07~08</span>
+            <div class="tl-body">
+              <span class="tl-title">유찰 반복 · 현재 진행 중</span>
+              <p>51447은 3회 유찰(34%), 51706도 유찰. 둘 다 미종국 상태로 다음 기일 대기.</p>
+            </div>
+          </div>
+        </div>
+        <p>정리하면, 지금 경매에 나온 필지들은 <strong>실패한 복합단지 개발의 잔재</strong>다. 도로 지분이 여럿에게 나뉜 것도 당시 분양 구조가 그대로 남은 결과다.</p>
+      </section>
+
+      <section id="s3">
+        <div class="section-head">
+          <span class="section-num">03</span>
+          <h2>공유자 구조 분석</h2>
+        </div>
+        <p>두 사건의 당사자 명단을 대조하면 이름이 겹친다.</p>
+        <div class="party-grid">
+          <div class="party-card">
+            <h4>51447 당사자</h4>
+            <p class="role">채무자겸소유자</p>
+            <p class="name overlap">차OO <span style="font-weight:400;color:var(--ink-faint);">— 51706에 공유자로 등장</span></p>
+            <p class="role">공유자</p>
+            <p class="name">김OO · 김OO · 박OO · 석OO · 정OO · 주OOOOOOO</p>
+          </div>
+          <div class="party-card">
+            <h4>51706 당사자</h4>
+            <p class="role">채무자겸소유자</p>
+            <p class="name overlap">석OO <span style="font-weight:400;color:var(--ink-faint);">— 51447에 공유자로 등장</span></p>
+            <p class="role">공유자</p>
+            <p class="name">주OOO · 정OO · 김OO · 김OO · 박OO · 차OO</p>
+          </div>
+        </div>
+        <div class="flag">
+          <span class="flag-label">핵심 관찰</span>
+          같은 6~7명 그룹이 이 단지의 여러 구획을 공동·개별 소유하고 있고, 그중 최소 2명(차OO, 석OO)이
+          <strong>서로 다른 채권자에게 다른 시점에 채무불이행</strong>으로 넘어가 각각 별도 경매가 진행 중이다.
+          나머지 공유자들도 재무적으로 취약할 가능성을 배제할 수 없다.
+        </div>
+      </section>
+
+      <section id="s4">
+        <div class="section-head">
+          <span class="section-num">04</span>
+          <h2>가격 분석</h2>
+        </div>
+        <p>
+          51447 기준 환산: 완전소유 4필지(1,348㎡) + 도로 지분 환산면적(약 297㎡) ≈ 총 1,645㎡(약 498평).
+          감정가 27.37억원 ÷ 498평 ≈ <strong>평당 550만원</strong>.
+        </p>
+        <p>
+          같은 공세동의 2026년 실거래("전", 자연녹지지역)는 평당 약 <strong>30~33만원</strong> 수준으로 조회됐다 —
+          단순 비교하면 17배 가까운 격차다.
+        </p>
+        <div class="note">
+          <span class="note-label">해석 — 확정 아님</span>
+          이 격차는 용도지역 차이로 설명될 가능성이 높다. 비교한 실거래는 순수 농지(자연녹지)이고, 경매
+          물건은 지구단위계획구역 내 <strong>건축허가지</strong>로 개발 가능성이 가격에 반영됐을 수 있다.
+          다만 <strong>정확한 용도지역·건폐율/용적률은 토지이용계획확인원을 직접 확인해야</strong> 하며,
+          이 문서만으로는 확정할 수 없다.
+        </div>
+      </section>
+
+      <section id="s5">
+        <div class="section-head">
+          <span class="section-num">05</span>
+          <h2>핵심 리스크</h2>
+        </div>
+        <ul class="checklist">
+          <li><span class="chk-title">공유자 우선매수권</span> — 140-3·142-6 도로는 지분매각이다. 기존 공유자는 제3자 낙찰가와 동일한 금액으로 우선매수를 신청할 권리가 있다. 최고가로 낙찰받아도 남은 공유자가 그 자리에서 우선매수를 신청하면 낙찰이 뒤집힌다. 지분경매에서 가장 흔한 함정.</li>
+          <li><span class="chk-title">도로 지분의 실효성</span> — 완전소유 필지를 실제로 쓰려면 140-3·142-6 도로 접근이 필요한데 지분으로만 취득한다. 나머지 도로 지분권자와의 사용관계가 불명확하면 접근권 분쟁 소지가 있다.</li>
+          <li><span class="chk-title">반복 유찰</span> — 51447은 이미 3회 유찰돼 감정가의 34%까지 하락했다. 계속 안 팔리는 데는 이유가 있을 수 있다 — 위 리스크들이 이미 시장에 알려졌을 가능성.</li>
+          <li><span class="chk-title">청구금액 대비 감정가</span> — 51447은 청구 18.98억 vs 감정 27.37억으로 배당 여지가 있어 보이나, 선순위 근저당 등 실제 권리관계는 등기부등본과 배당표를 봐야 안다.</li>
+          <li><span class="chk-title">미종국 상태</span> — 두 사건 모두 아직 진행 중이라 변경·취하 가능성이 있다.</li>
+        </ul>
+      </section>
+
+      <section id="s6">
+        <div class="section-head">
+          <span class="section-num">06</span>
+          <h2>성장성 판단</h2>
+        </div>
+        <p>
+          2021년 지구단위계획 고시로 "10년간 개발 불가" 족쇄가 풀린 건 명백한 호재다. 미준공 도로 3개 노선과
+          공원·공공공지까지 확보되며 개발 재개 여건이 마련됐다.
+        </p>
+        <p>
+          다만 고시 후 4~5년이 지난 지금도 개별 소유자들이 경매로 넘어가고 있다는 건, <strong>법적 족쇄는
+          풀렸어도 실제 개발 자금·실행력은 여전히 더디다</strong>는 반대 신호이기도 하다. 호재와 정체가
+          동시에 진행 중인 물건으로 보는 게 정확하다.
+        </p>
+      </section>
+
+      <section id="s7">
+        <div class="section-head">
+          <span class="section-num">07</span>
+          <h2>결론 · 입찰 전 실사 체크리스트</h2>
+        </div>
+        <p>
+          사실관계는 여기까지 확인된다. 이 정보만으로 "이득이 될지"를 단정할 수는 없다 — 결정적으로 아래
+          세 가지를 실제 서류로 확인하기 전엔 이 가격이 싼지 비싼지조차 판단이 서지 않는다.
+        </p>
+        <ul>
+          <li><strong>토지이용계획확인원</strong> — 정확한 용도지역, 건폐율/용적률, 지구단위계획 상 허용 용도 확인</li>
+          <li><strong>등기부등본</strong> — 선순위 근저당·가압류 등 실제 권리관계, 공유자 지분율 전수 확인</li>
+          <li><strong>법원 비치 감정평가서·물건명세서 원문</strong> — 감정가 산정 근거, 현황조사서상 특이사항</li>
+          <li><strong>공유자 우선매수 신고 이력</strong> — 과거 유찰 회차에서 우선매수 신청이 있었는지 경매계에 문의</li>
+          <li><strong>도로 지분권자 현황</strong> — 나머지 도로 공유자들과의 실제 이용관계</li>
+        </ul>
+      </section>
+
+      <section id="s8">
+        <div class="section-head">
+          <span class="section-num">08</span>
+          <h2>자료 출처</h2>
+        </div>
+        <ul class="sources">
+          <li><span class="src-tag">경매</span><a class="inline-link" href="https://www.courtauction.go.kr" target="_blank" rel="noopener">법원경매정보 — 경매사건검색으로 2025타경51447·51706 직접 조회</a></li>
+          <li><span class="src-tag">실거래</span><a class="inline-link" href="https://rt.molit.go.kr" target="_blank" rel="noopener">국토교통부 실거래가 공개시스템 — 공세동 직접 조회</a></li>
+          <li><span class="src-tag">배경</span><a class="inline-link" href="https://www.kyeongin.com/article/1566745" target="_blank" rel="noopener">경인일보 — 용인시, 공세복합단지 지구단위계획 수립 고시</a></li>
+          <li><span class="src-tag">배경</span><a class="inline-link" href="https://www.m-i.kr/news/articleView.html?idxno=863086" target="_blank" rel="noopener">매일일보 — 용인시, 기흥구 공세동 공세복합단지 지구단위계획 수립</a></li>
+          <li><span class="src-tag">배경</span><a class="inline-link" href="https://m.pressian.com/m/pages/articles/2021092815121792061" target="_blank" rel="noopener">프레시안 — 용인시 10년간 미준공 방치 '공세복합단지' 지구단위계획 수립</a></li>
+        </ul>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="doc-foot">
+    이 문서는 개인 리서치 목적의 요약이며 법적 효력이 없다. 실제 매각물건의 내용은 법원에 비치된
+    물건명세서·현황조사서·감정평가서를 열람해 반드시 재확인해야 하며, 입찰 참가 전 등기사항전부증명서를
+    확인해야 한다. 투자·매수 판단에 대한 조언이 아니며, 필자는 투자자문 자격이 없다.
+  </footer>
+</div>
