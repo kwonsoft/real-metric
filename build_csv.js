@@ -14,6 +14,33 @@ const files = [
   { file: 'raw_자연앤힐스테이트.txt', complex: '자연앤힐스테이트', region: '광교', hasSize: false, defaultSize: 84.51 },
 ];
 
+// Transactions flagged by independent audit as ±18%+ off the same complex/month's
+// local median — likely 특수관계 거래 (family/related-party) or unreported 해제.
+// Kept in the raw data (never delete observed transactions), just flagged so
+// downstream averages can optionally exclude them. Matched by (complex, year, month, price_manwon).
+const OUTLIER_SUSPECTS = new Set([
+  '잠실엘스|2025|2|173000',
+  '잠실엘스|2025|2|175000',
+  '잠실엘스|2025|2|211000',
+  '잠실엘스|2025|2|220000',
+  '잠실엘스|2025|3|220000',
+  '잠실엘스|2023|6|170000',
+  '잠실엘스|2024|7|190000',
+  '자연앤힐스테이트|2021|4|105600',
+  '자연앤힐스테이트|2020|12|100000',
+  '파크뷰(정자동)|2026|4|181100',
+  '파크뷰(정자동)|2025|7|185000',
+  '잠실주공5단지(주공아파트5단지)|2024|12|276100',
+  '반포자이|2021|10|366000',
+  // 2010-2019 확장 수집 후 추가 발견 (동월 중앙값 대비 30%+ 이탈)
+  '잠실주공5단지(주공아파트5단지)|2009|12|50000',
+  '잠실엘스|2010|12|43000',
+  '잠실엘스|2013|6|58000',
+  '잠실엘스|2017|12|100000',
+  '잠실엘스|2018|3|105000',
+  '판교푸르지오그랑블|2021|12|185000',
+]);
+
 const rows = [];
 
 for (const f of files) {
@@ -43,6 +70,7 @@ for (const f of files) {
         if (isNaN(size) || isNaN(priceManwon)) continue;
         const pyeong = size / 3.3058;
         const pricePerPyeong = priceManwon / pyeong;
+        const key = `${f.complex}|${currentYear}|${month}|${Math.round(priceManwon)}`;
         rows.push({
           complex: f.complex,
           region: f.region,
@@ -51,6 +79,7 @@ for (const f of files) {
           size_sqm: size,
           price_manwon: priceManwon,
           price_per_pyeong_manwon: Math.round(pricePerPyeong),
+          outlier_suspect: OUTLIER_SUSPECTS.has(key) ? 1 : 0,
         });
       }
     }
@@ -64,32 +93,40 @@ rows.sort((a, b) => {
   return a.month - b.month;
 });
 
-const header = 'complex,region,year,month,size_sqm,price_manwon,price_per_pyeong_manwon';
+const header = 'complex,region,year,month,size_sqm,price_manwon,price_per_pyeong_manwon,outlier_suspect';
 const csvLines = [header];
 for (const r of rows) {
-  csvLines.push(`${r.complex},${r.region},${r.year},${r.month},${r.size_sqm},${r.price_manwon},${r.price_per_pyeong_manwon}`);
+  csvLines.push(`${r.complex},${r.region},${r.year},${r.month},${r.size_sqm},${r.price_manwon},${r.price_per_pyeong_manwon},${r.outlier_suspect}`);
 }
 fs.writeFileSync(path.join(dir, 'apartment_prices_raw.csv'), csvLines.join('\n'), 'utf8');
 
-console.log(`Total rows: ${rows.length}`);
+console.log(`Total rows: ${rows.length}, outlier_suspect flagged: ${rows.filter(r => r.outlier_suspect).length}`);
 
 // Print per-complex per-year average price_per_pyeong for chart verification
+// (both raw and outlier-excluded "clean" averages)
 const agg = {};
 for (const r of rows) {
   const key = `${r.complex}|${r.year}`;
-  if (!agg[key]) agg[key] = { sum: 0, count: 0 };
+  if (!agg[key]) agg[key] = { sum: 0, count: 0, cleanSum: 0, cleanCount: 0 };
   agg[key].sum += r.price_per_pyeong_manwon;
   agg[key].count += 1;
+  if (!r.outlier_suspect) {
+    agg[key].cleanSum += r.price_per_pyeong_manwon;
+    agg[key].cleanCount += 1;
+  }
 }
 const complexes = [...new Set(rows.map(r => r.complex))];
+const minYear = Math.min(...rows.map(r => r.year));
+const maxYear = Math.max(...rows.map(r => r.year));
 for (const c of complexes) {
   console.log(`\n=== ${c} ===`);
-  for (let y = 2020; y <= 2026; y++) {
+  for (let y = minYear; y <= maxYear; y++) {
     const key = `${c}|${y}`;
     if (agg[key]) {
-      console.log(`  ${y}: avg=${Math.round(agg[key].sum / agg[key].count)} (n=${agg[key].count})`);
-    } else {
-      console.log(`  ${y}: (no data)`);
+      const raw = Math.round(agg[key].sum / agg[key].count);
+      const clean = agg[key].cleanCount > 0 ? Math.round(agg[key].cleanSum / agg[key].cleanCount) : null;
+      const cleanTag = clean !== null && clean !== raw ? ` | clean=${clean}(n=${agg[key].cleanCount})` : '';
+      console.log(`  ${y}: avg=${raw} (n=${agg[key].count})${cleanTag}`);
     }
   }
 }
